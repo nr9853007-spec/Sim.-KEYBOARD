@@ -29,8 +29,13 @@
       throw new Error("Сервер аккаунтов недоступен. Проверь адрес Cloudflare Worker в api-client.js.");
     }
     const data = await response.json().catch(()=>({}));
-    if (!response.ok) throw new Error(data.error || "Ошибка запроса (" + response.status + ").");
-    if (data.token) setToken(data.token, !!(options.body && JSON.parse(options.body).rememberDevice));
+    if (!response.ok) {
+      if (response.status === 401) clearToken();
+      throw new Error(data.error || "Ошибка запроса (" + response.status + ").");
+    }
+    let remember = false;
+    try { remember = !!(options.body && JSON.parse(options.body).rememberDevice); } catch {}
+    if (data.token) setToken(data.token, remember);
     if (path === "/api/logout") clearToken();
     return data;
   }
