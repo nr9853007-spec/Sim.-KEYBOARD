@@ -21,7 +21,7 @@ root.addEventListener('submit',e=>{
  const card=form.closest('[data-game]'),id=card.dataset.game,score=Number(form.elements.score.value);
  if(!Number.isSafeInteger(score)||score<0||score>1000000000){status.textContent='Введи целое число от 0 до 1 000 000 000.';return}
  const all=read(),rows=Array.isArray(all[id])?all[id]:[],name=String(current.username),idx=rows.findIndex(r=>String(r.username).toLowerCase()===name.toLowerCase()),entry={username:name,score,updatedAt:new Date().toISOString()};
- if(idx>=0)rows[idx]=entry;else rows.push(entry);all[id]=rows;
+ if(idx>=0){const oldScore=Number(rows[idx].score),lowerIsBetter=id==='reaction'||id==='minigolf',better=lowerIsBetter?score<oldScore:score>oldScore;if(!better){status.textContent='Этот результат не лучше твоего сохранённого рекорда.';return}rows[idx]=entry}else rows.push(entry);all[id]=rows;
  try{localStorage.setItem(KEY,JSON.stringify(all));status.textContent='Рекорд сохранён на этом устройстве';paint()}catch{status.textContent='Не удалось сохранить рекорд: проверь хранилище браузера.'}
 });
 paint();
