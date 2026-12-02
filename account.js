@@ -1,0 +1,15 @@
+(()=>{'use strict';
+const modal=document.querySelector('#accountModal'),open=document.querySelector('#accountOpen'),close=document.querySelector('#accountClose'),tabs=Array.from(document.querySelectorAll('[data-account-mode]')),form=document.querySelector('#accountForm'),message=document.querySelector('#accountMessage'),submit=document.querySelector('#accountSubmit'),registerFields=document.querySelectorAll('.register-only'),signed=document.querySelector('#accountSigned'),formWrap=document.querySelector('#accountFormWrap'),userName=document.querySelector('#accountUserName'),logout=document.querySelector('#accountLogout'),headerLabel=document.querySelector('#accountOpenLabel');
+if(!modal||!form)return;
+let mode='login',user=null;
+const say=(text,ok=false)=>{message.textContent=text;message.classList.toggle('success',ok)};
+const setMode=next=>{mode=next;tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.accountMode===mode)));registerFields.forEach(el=>el.hidden=mode!=='register');submit.textContent=mode==='register'?'Создать аккаунт':'Войти';say('');};
+const show=()=>{modal.hidden=false;document.body.style.overflow='hidden';if(user){formWrap.hidden=true;signed.hidden=false}else{formWrap.hidden=false;signed.hidden=true;setMode('login');setTimeout(()=>form.elements.username.focus(),30)}};
+const hide=()=>{modal.hidden=true;document.body.style.overflow='';};
+const paintUser=u=>{user=u||null;headerLabel.textContent=user?user.username:'Аккаунт';if(user){formWrap.hidden=true;signed.hidden=false;userName.textContent=user.username+(user.role==='admin'?' · Администратор':'')}else{formWrap.hidden=false;signed.hidden=true}};
+const request=async(url,body)=>{const r=await fetch(url,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},credentials:'same-origin',body:body?JSON.stringify(body):undefined});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Не удалось выполнить запрос.');return d};
+open?.addEventListener('click',show);close?.addEventListener('click',hide);modal.addEventListener('click',e=>{if(e.target===modal)hide()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)hide()});tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.accountMode)));
+form.addEventListener('submit',async e=>{e.preventDefault();const username=form.elements.username.value.trim(),password=form.elements.password.value,confirm=form.elements.confirmPassword.value;if(mode==='register'&&password!==confirm){say('Пароли не совпадают.');return}submit.disabled=true;submit.textContent='Подождите…';try{const d=await request('/api/'+mode,{username,password});paintUser(d.user);form.reset();say(mode==='register'?'Аккаунт создан!':'Вход выполнен.',true);setTimeout(hide,650)}catch(err){say(err.message)}finally{submit.disabled=false;submit.textContent=mode==='register'?'Создать аккаунт':'Войти'}});
+logout?.addEventListener('click',async()=>{try{await request('/api/logout',{});paintUser(null);setMode('login')}catch(e){say(e.message)}});
+request('/api/me').then(d=>paintUser(d.user)).catch(()=>paintUser(null));
+})();
