@@ -125,23 +125,28 @@ app.post('/api/register', authLimiter, async (req,res)=>{
   const username = String(req.body.username||'').trim();
   const password = String(req.body.password||'');
   if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) return res.status(400).json({error:'Логин: 3–20 символов, латинские буквы, цифры или _.'});
-  if (password.length < 8 || password.length > 72) return res.status(400).json({error:'Пароль должен содержать от 8 до 72 символов.'});
+  if (password.length < 6 || password.length > 72) return res.status(400).json({error:'Пароль должен содержать от 6 до 72 символов.'});
   if (username.toLowerCase() === ADMIN_USERNAME.toLowerCase()) return res.status(409).json({error:'Этот логин зарезервирован.'});
   try {
-    const auth = await authRequest('signup', {
-      email: emailFor(username), password,
-      data: { username }
+    // Create users on the server and confirm the synthetic email automatically.
+    // This avoids making registration depend on email-confirmation settings.
+    const created = await supabase('/auth/v1/admin/users', 'POST', {
+      email: emailFor(username), password, email_confirm: true,
+      user_metadata: { username }
     });
-    if (!auth.access_token || !auth.user?.id) {
-      return res.status(409).json({error:'Регистрация создана, но Supabase требует подтверждение почты. Отключи Confirm email в настройках Auth и попробуй снова.'});
-    }
-    const profile = await supabase('/rest/v1/profiles', 'POST', {
-      id: auth.user.id, username, role: 'user', banned: false
+    const userId = created.user?.id || created.id;
+    if (!userId) throw new Error('Supabase не вернул ID нового аккаунта.');
+    const auth = await authRequest('token?grant_type=password', {
+      email: emailFor(username), password
     });
-    req.session.userId = auth.user.id;
-    res.status(201).json({user:safeUser(profile[0])});
+    const profile = await supabase('/rest/v1/profiles?on_conflict=id', 'POST', {
+      id: userId, username, role: 'user', banned: false
+    });
+    req.session.userId = userId;
+    req.session.cookie.maxAge = req.body.rememberDevice === true ? 30 * 24 * 60 * 60 * 1000 : null;
+    res.status(201).json({user:safeUser(profile[0] || await getProfile(userId))});
   } catch(e) {
-    if (e.status === 409 || e.status === 422) return res.status(409).json({error:'Такой логин уже занят.'});
+    if (e.status === 409 || e.status === 422 || /already|exists|duplicate|registered/i.test(e.message)) return res.status(409).json({error:'Такой логин уже занят. Попробуй придумать другой.'});
     handleError(res,e);
   }
 });
@@ -155,6 +160,7 @@ app.post('/api/login', authLimiter, async (req,res)=>{
     if (!profile) return res.status(403).json({error:'Профиль не найден. Обратись к администратору.'});
     if (profile.banned) return res.status(403).json({error:'Этот аккаунт заблокирован.'});
     req.session.userId = profile.id;
+    req.session.cookie.maxAge = req.body.rememberDevice === true ? 30 * 24 * 60 * 60 * 1000 : null;
     res.json({user:safeUser(profile)});
   } catch(e) {
     if (e.status === 400 || e.status === 401) return res.status(401).json({error:'Неверный логин или пароль.'});
