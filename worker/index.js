@@ -47,8 +47,10 @@ async function hashPassword(password, saltBytes=crypto.getRandomValues(new Uint8
 async function verifyPassword(password, stored) {
   const [scheme, iterations, salt, expected] = String(stored||"").split("$");
   if (scheme !== "pbkdf2" || iterations !== "210000" || !salt || !expected) return false;
-  const actual = await hashPassword(password, fromB64url(salt));
-  return actual === stored;
+  try {
+    const actual = await hashPassword(password, fromB64url(salt));
+    return constantTimeEqual(fromB64url(actual.split("$")[3]), fromB64url(expected));
+  } catch { return false; }
 }
 function constantTimeEqual(a,b) {
   if (a.length !== b.length) return false;
