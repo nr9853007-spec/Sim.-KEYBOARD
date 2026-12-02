@@ -6,7 +6,7 @@
 <title>N1kmeL's Hub — Играй во что нравится</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hub.css?v=14"><script src="hub.js?v=14" defer></script>
+<link rel="stylesheet" href="hub.css?v=14"><link rel="stylesheet" href="account.css?v=1"><script src="hub.js?v=14" defer></script><script src="account.js?v=1" defer></script>
 <style>
 .maintenance-status{color:#ffc77a!important}.maintenance-status i{background:#e6a84f!important;box-shadow:0 0 10px #e6a84f!important}
 .play-link.is-disabled{opacity:.65;cursor:not-allowed;pointer-events:none}
@@ -702,7 +702,7 @@ body{background:radial-gradient(ellipse at 12% 8%,#17436a55 0,transparent 34%),r
 <header class="site-header">
 <a class="brand" href="#" aria-label="N1kmeL's Hub — главная"><span class="brand-mark"><img src="assets/logo-mark.svg" alt=""></span><span class="brand-name">N1kmeL's Hub</span></a>
 <nav class="main-nav" aria-label="Главная навигация"><a class="nav-link active" href="#home">Главная</a><a class="nav-link" href="#games">Игры</a><a class="nav-link" href="#updates">Обновления</a><a class="nav-link" href="#about">О хабе</a></nav>
-<a class="header-cta" href="#games">Выбрать игру <span>↗</span></a><button class="mobile-menu" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="hubDrawer"><span></span><span></span></button>
+<a class="header-cta" href="#games">Выбрать игру <span>↗</span></a><button class="account-open" id="accountOpen" type="button"><span id="accountOpenLabel">Аккаунт</span></button><button class="mobile-menu" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="hubDrawer"><span></span><span></span></button>
 </header>
 <main>
 <section class="hero page-wrap" id="home">
@@ -790,6 +790,7 @@ body{background:radial-gradient(ellipse at 12% 8%,#17436a55 0,transparent 34%),r
 <section class="about-section page-wrap" id="about"><div class="about-icon">✦</div><div><div class="eyebrow"><i></i> О N1KMEL'S HUB</div><h2>Одна точка входа.<br><span>Целый мир игр.</span></h2></div><p>N1kmeL’s Hub — игровой веб-портал с каталогом браузерных мини-игр, авторскими аркадами и учебными развлечениями. Проект объединяет разные жанры в одном адаптивном интерфейсе: быстрый поиск, удобная навигация и запуск игр без установки.</p></section>
 </main>
 <footer class="site-footer page-wrap"><a class="brand footer-brand" href="#"><span class="brand-mark"><img src="assets/logo-mark.svg" alt=""></span><span class="brand-name">N1kmeL's Hub</span></a><nav class="footer-links" aria-label="Документы"><a href="project.html">Характеристика проекта</a><a href="docs.html">Документация</a><a href="terms.html">Соглашение</a></nav><span>ТВОЯ ИГРОВАЯ ВСЕЛЕННАЯ</span><span>© <span id="year"></span> N1kmeL's Hub</span></footer>
+<div class="account-modal" id="accountModal" hidden><section class="account-panel" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><button class="account-close" id="accountClose" type="button" aria-label="Закрыть">×</button><span class="account-kicker">N1KMEL'S HUB · ACCOUNT</span><h2 id="accountTitle">Твой аккаунт</h2><p class="account-subtitle">Войди или создай аккаунт, чтобы пользоваться возможностями хаба.</p><div id="accountFormWrap"><div class="account-tabs"><button type="button" data-account-mode="login" aria-pressed="true">Вход</button><button type="button" data-account-mode="register" aria-pressed="false">Регистрация</button></div><form class="account-form" id="accountForm"><label>Логин<input name="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="Твой логин"></label><label>Пароль<input name="password" type="password" required minlength="8" maxlength="72" autocomplete="current-password" placeholder="Не менее 8 символов"></label><label class="register-only" hidden>Повтори пароль<input name="confirmPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="Повтори пароль"></label><button class="account-submit" id="accountSubmit" type="submit">Войти</button><p class="account-message" id="accountMessage" role="status" aria-live="polite"></p></form></div><div id="accountSigned" hidden><div class="account-user"><strong id="accountUserName"></strong><small>Ты вошёл в N1kmeL's Hub</small></div><button class="account-logout" id="accountLogout" type="button">Выйти из аккаунта</button></div></section></div>
 <div class="hub-drawer-backdrop" id="hubDrawerBackdrop" hidden></div>
 <aside class="hub-drawer" id="hubDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Меню N1kmeL's Hub" tabindex="-1" inert>
   <div class="drawer-topline"><span class="drawer-status"><i></i> HUB MENU</span><button class="hub-drawer-close" type="button" aria-label="Закрыть меню">×</button></div>
@@ -802,6 +803,7 @@ body{background:radial-gradient(ellipse at 12% 8%,#17436a55 0,transparent 34%),r
   <nav class="hub-drawer-links" aria-label="Основная навигация">
     <a href="#home"><span class="drawer-link-icon">⌂</span><span class="drawer-link-copy"><b>Главная</b><small>На главную страницу</small></span><i>↗</i></a>
     <a href="#games"><span class="drawer-link-icon">▦</span><span class="drawer-link-copy"><b>Игровая библиотека</b><small>Все доступные игры</small></span><i>↗</i></a>
+    <a href="minecraft.html"><span class="drawer-link-icon">⛏</span><span class="drawer-link-copy"><b>Minecraft</b><small>Генератор скинов — скоро</small></span><i>↗</i></a>
     <a href="#about"><span class="drawer-link-icon">✧</span><span class="drawer-link-copy"><b>О проекте</b><small>Что такое N1kmeL's Hub</small></span><i>↗</i></a>
     <a href="#updates"><span class="drawer-link-icon">✧</span><span class="drawer-link-copy"><b>История обновлений</b><small>Что нового в хабе</small></span><i>↗</i></a>
     <a href="project.html"><span class="drawer-link-icon">✦</span><span class="drawer-link-copy"><b>Характеристика</b><small>Описание и особенности проекта</small></span><i>↗</i></a>
