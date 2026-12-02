@@ -146,7 +146,8 @@ app.post('/api/register', authLimiter, async (req,res)=>{
     req.session.cookie.maxAge = req.body.rememberDevice === true ? 30 * 24 * 60 * 60 * 1000 : null;
     res.status(201).json({user:safeUser(profile[0] || await getProfile(userId))});
   } catch(e) {
-    if (e.status === 409 || e.status === 422 || /already|exists|duplicate|registered/i.test(e.message)) return res.status(409).json({error:'Такой логин уже занят. Попробуй придумать другой.'});
+    if (e.status === 409 || /already|exists|duplicate|registered/i.test(e.message)) return res.status(409).json({error:'Такой логин уже занят. Попробуй придумать другой.'});
+    if (e.status === 422) return res.status(400).json({error:e.message || 'Supabase отклонил пароль. Проверь минимальную длину пароля в настройках Auth.'});
     handleError(res,e);
   }
 });
