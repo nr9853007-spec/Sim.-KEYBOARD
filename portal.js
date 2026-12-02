@@ -1,9 +1,14 @@
 (() => {
  const $=s=>document.querySelector(s);
+ const apiReady = window.HUB_API ? Promise.resolve() : new Promise((resolve,reject)=>{
+  const script=document.createElement('script');script.src=new URL('api-client.js',document.baseURI).href;
+  script.onload=resolve;script.onerror=()=>reject(new Error('Не удалось загрузить api-client.js'));document.head.appendChild(script);
+ });
  const state={user:null,pending:null,mode:'login'};
  const labels={pending:'На рассмотрении',accepted:'Принята',rejected:'Отклонена',answered:'Есть ответ',approved:'Опубликован',rejectedReview:'Отклонён'};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  async function api(url,options={}) {
+  await apiReady;
   return window.HUB_API.request('/api'+url,options);
  }
  function note(s){const t=$('#toast');if(t){t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}}
