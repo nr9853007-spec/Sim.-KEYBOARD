@@ -1,8 +1,8 @@
 (()=>{'use strict';
 const modal=document.querySelector('#accountModal'),open=document.querySelector('#accountOpen'),mobileOpen=document.querySelector('#accountDrawerOpen'),close=document.querySelector('#accountClose'),tabs=Array.from(document.querySelectorAll('[data-account-mode]')),form=document.querySelector('#accountForm'),message=document.querySelector('#accountMessage'),submit=document.querySelector('#accountSubmit'),registerFields=document.querySelectorAll('.register-only'),signed=document.querySelector('#accountSigned'),formWrap=document.querySelector('#accountFormWrap'),userName=document.querySelector('#accountUserName'),logout=document.querySelector('#accountLogout'),headerLabel=document.querySelector('#accountOpenLabel');
 if(!modal||!form)return;
-const USERS_KEY='n1kmel_hub_local_users_v1',SESSION_KEY='n1kmel_hub_local_session_v1';
-let mode='login',user=null;
+const USERS_KEY='n1kmel_hub_local_users_v1',SESSION_KEY='n1kmel_hub_local_session_v1',GUEST_KEY='n1kmel_hub_guest_v1';
+let mode='login',user=null,guest=sessionStorage.getItem(GUEST_KEY)==='1';
 const say=(text,ok=false)=>{message.textContent=text;message.classList.toggle('success',ok)};
 const readUsers=()=>{try{const x=JSON.parse(localStorage.getItem(USERS_KEY)||'[]');return Array.isArray(x)?x:[]}catch{return[]}};
 const writeUsers=users=>localStorage.setItem(USERS_KEY,JSON.stringify(users));
@@ -19,9 +19,10 @@ function clearSession(){localStorage.removeItem(SESSION_KEY);sessionStorage.remo
 function restoreSession(){try{const raw=sessionStorage.getItem(SESSION_KEY)||localStorage.getItem(SESSION_KEY);if(!raw)return null;const s=JSON.parse(raw);const u=readUsers().find(x=>x.username.toLowerCase()===String(s.username||'').toLowerCase());return u?safeUser(u):null}catch{return null}}
 const setMode=next=>{mode=next;tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.accountMode===mode)));registerFields.forEach(el=>el.hidden=mode!=='register');submit.textContent=mode==='register'?'Создать аккаунт':'Войти';say('');};
 const show=()=>{modal.hidden=false;document.body.style.overflow='hidden';if(user){formWrap.hidden=true;signed.hidden=false}else{formWrap.hidden=false;signed.hidden=true;setMode('login');setTimeout(()=>form.elements.username.focus(),30)}};
-const hide=()=>{modal.hidden=true;document.body.style.overflow='';};
-const paintUser=u=>{user=u||null;headerLabel.textContent=user?user.username:'Аккаунт';if(user){formWrap.hidden=true;signed.hidden=false;userName.textContent=user.username}else{formWrap.hidden=false;signed.hidden=true}document.dispatchEvent(new CustomEvent('hub:authchange',{detail:{user}}))};
-open?.addEventListener('click',show);mobileOpen?.addEventListener('click',e=>{e.preventDefault();show()});close?.addEventListener('click',hide);modal.addEventListener('click',e=>{if(e.target===modal)hide()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)hide()});tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.accountMode)));
+const hide=()=>{if(!user&&!guest)return;modal.hidden=true;document.body.style.overflow='';};
+const paintUser=u=>{user=u||null;if(user){guest=false;sessionStorage.removeItem(GUEST_KEY)}headerLabel.textContent=user?user.username:(guest?'Гость':'Аккаунт');if(user){formWrap.hidden=true;signed.hidden=false;userName.textContent=user.username}else{formWrap.hidden=false;signed.hidden=true}document.dispatchEvent(new CustomEvent('hub:authchange',{detail:{user,guest}}))};
+open?.addEventListener('click',show);mobileOpen?.addEventListener('click',e=>{e.preventDefault();show()});close?.addEventListener('click',hide);modal.addEventListener('click',e=>{if(e.target===modal)hide()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)hide()});document.querySelector('#accountGuest')?.addEventListener('click',()=>{guest=true;sessionStorage.setItem(GUEST_KEY,'1');paintUser(null);hide()});
+document.addEventListener('click',e=>{if(!guest)return;const a=e.target.closest('a[href]');if(!a)return;const href=(a.getAttribute('href')||'').split('?')[0];if(href.endsWith('minecraft.html')||href.endsWith('ratings.html')){e.preventDefault();e.stopPropagation();say(href.endsWith('minecraft.html')?'Minecraft доступен только после входа в аккаунт.':'Топ игроков доступен только после входа в аккаунт.');show()}},true);tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.accountMode)));
 form.addEventListener('submit',async e=>{
  e.preventDefault();const username=form.elements.username.value.trim(),password=form.elements.password.value,confirm=form.elements.confirmPassword.value,remember=!!form.elements.rememberDevice?.checked;
  if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){say('Логин: 3–20 символов, только латинские буквы, цифры и _.');return}
@@ -43,7 +44,8 @@ form.addEventListener('submit',async e=>{
  }catch(err){say(err.message||'Не удалось сохранить профиль. Проверь настройки хранилища браузера.')}
  finally{submit.disabled=false;submit.textContent=mode==='register'?'Создать аккаунт':'Войти'}
 });
-logout?.addEventListener('click',()=>{clearSession();paintUser(null);setMode('login')});
-user=restoreSession();paintUser(user);
-window.HubLocalAuth={getCurrentUser:()=>user,openAccount:show,logout:()=>{clearSession();paintUser(null)},storageKey:USERS_KEY};
+
+user=restoreSession();if(user)guest=false;paintUser(user);if(!user&&!guest)show();
+logout?.addEventListener('click',()=>{clearSession();guest=false;sessionStorage.removeItem(GUEST_KEY);paintUser(null);setMode('login');show()});
+window.HubLocalAuth={getCurrentUser:()=>user,isGuest:()=>guest,openAccount:show,logout:()=>{clearSession();guest=false;sessionStorage.removeItem(GUEST_KEY);paintUser(null);show()},storageKey:USERS_KEY};
 })();
