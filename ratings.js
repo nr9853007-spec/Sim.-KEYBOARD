@@ -8,7 +8,7 @@ function read(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');return x
 function paint(){
  const u=user(),all=read();
  root.innerHTML=games.map(([id,name,icon])=>{
-  const rows=(Array.isArray(all[id])?all[id]:[]).filter(r=>r&&typeof r.username==='string'&&Number.isFinite(Number(r.score))).sort((a,b)=>Number(b.score)-Number(a.score));
+  const rows=(Array.isArray(all[id])?all[id]:[]).filter(r=>r&&typeof r.username==='string'&&Number.isFinite(Number(r.score))).sort((a,b)=>id==='reaction'||id==='minigolf'?Number(a.score)-Number(b.score):Number(b.score)-Number(a.score));
   const mine=rows.find(r=>r.username.toLowerCase()===String(u.username).toLowerCase());
   return '<article class="rating-card" data-game="'+id+'"><div class="rating-head"><h2>'+icon+' '+name+'</h2><span class="average">'+rows.length+' игроков</span></div><p class="count">Твой лучший результат в этой игре</p><form class="record-form" data-record-form><input type="number" min="0" max="1000000000" step="1" name="score" required placeholder="Введи рекорд" value="'+(mine?Number(mine.score):'')+'" aria-label="Рекорд в игре '+esc(name)+'"><button class="rate-action" type="submit">Сохранить рекорд</button></form><ol class="leader-list">'+(rows.length?rows.slice(0,10).map((r,i)=>'<li><span class="rank">'+(i+1)+'</span><span class="player-name">'+esc(r.username)+'</span><b>'+Number(r.score)+'</b></li>').join(''):'<li class="leader-empty">Пока нет рекордов. Будь первым!</li>')+'</ol></article>';
  }).join('');
