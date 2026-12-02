@@ -170,6 +170,28 @@ app.post('/api/login', authLimiter, async (req,res)=>{
 app.post('/api/logout',(req,res)=>req.session.destroy(()=>{res.clearCookie('n1kmel.sid');res.json({ok:true});}));
 app.get('/api/me',current,(req,res)=>res.json({user:safeUser(req.user)}));
 
+
+const RATED_GAMES = new Set(['blockhunt','neonshards','keystorm','literary','cosmic','shawarma','tictactoe','reaction','duet','coloring','neonsnake','minigolf','neonpong']);
+app.get('/api/game-ratings',async(req,res)=>{
+  try {
+    const rows=await supabase('/rest/v1/game_ratings?select=id,game_id,rating,created_at,profiles!inner(username)&order=created_at.desc&limit=1000');
+    const grouped={};
+    for(const row of rows){
+      const item=grouped[row.game_id]||(grouped[row.game_id]={game_id:row.game_id,total:0,count:0,players:[]});
+      item.total+=Number(row.rating);item.count++;item.players.push({username:row.profiles.username,rating:row.rating});
+    }
+    res.json({ratings:Object.values(grouped).map(x=>({...x,average:Number((x.total/x.count).toFixed(1))}))});
+  } catch(e){handleError(res,e);}
+});
+app.post('/api/game-ratings',current,writeLimiter,async(req,res)=>{
+  const gameId=String(req.body.gameId||''),rating=Number(req.body.rating);
+  if(!RATED_GAMES.has(gameId)||!Number.isInteger(rating)||rating<1||rating>5)return res.status(400).json({error:'Выбери игру и оценку от 1 до 5.'});
+  try {
+    await supabase('/rest/v1/game_ratings?on_conflict=user_id,game_id','POST',{user_id:req.user.id,game_id:gameId,rating});
+    res.status(201).json({ok:true,message:'Оценка сохранена.'});
+  } catch(e){handleError(res,e);}
+});
+
 app.get('/api/reviews',async(req,res)=>{
   try {
     const rows = await supabase('/rest/v1/reviews?select=id,rating,body,created_at,profiles!inner(username,banned)&status=eq.approved&profiles.banned=eq.false&order=id.desc&limit=100');
