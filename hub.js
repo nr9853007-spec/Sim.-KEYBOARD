@@ -22,6 +22,9 @@ if(root){
  document.querySelectorAll('a[href]').forEach(a=>{const rawHref=a.getAttribute('href')||'',href=rawHref.split('?')[0],game=games.find(g=>rawHref===g.url||href===g.url||href.endsWith('/'+g.url));if(game)a.addEventListener('click',()=>{visits[game.id]=(Number(visits[game.id])||0)+1;try{localStorage.setItem(key,JSON.stringify(visits))}catch{}paint()})});paint();
 }
 
+
+/* Drawer navigation: searchable links and quick-jump chips */
+(()=>{const drawer=document.querySelector('#hubDrawer'),search=drawer?.querySelector('#drawerSearch'),links=Array.from(drawer?.querySelectorAll('.hub-drawer-links>a')||[]);if(!search||!links.length)return;search.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase('ru');links.forEach(link=>{link.hidden=!!q&&!link.textContent.toLocaleLowerCase('ru').includes(q)});const visible=links.filter(link=>!link.hidden);let empty=drawer.querySelector('.drawer-no-results');if(!visible.length){if(!empty){empty=document.createElement('p');empty.className='drawer-no-results';empty.textContent='Ничего не найдено. Попробуй другое слово.';search.insertAdjacentElement('afterend',empty)}}else empty?.remove()});})();
 const motionSections=document.querySelectorAll('.hero,.games-section,.about-section');
 if('IntersectionObserver' in window && motionSections.length){
  const motionObserver=new IntersectionObserver(entries=>{
