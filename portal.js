@@ -4,10 +4,7 @@
  const labels={pending:'На рассмотрении',accepted:'Принята',rejected:'Отклонена',answered:'Есть ответ',approved:'Опубликован',rejectedReview:'Отклонён'};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  async function api(url,options={}) {
-  const res=await fetch('/api'+url,{credentials:'same-origin',headers:{'Content-Type':'application/json',...(options.headers||{})},...options});
-  const data=await res.json().catch(()=>({}));
-  if(!res.ok) throw new Error(data.error||'Не удалось выполнить запрос.');
-  return data;
+  return window.HUB_API.request('/api'+url,options);
  }
  function note(s){const t=$('#toast');if(t){t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}}
  document.querySelectorAll('a[href^="mailto:"],.floating-mail,.contact-actions a[href^="mailto:"]').forEach(a=>a.remove());
