@@ -28,13 +28,13 @@ async function readUser(request, env) {
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
   const parts = token.split(".");
   if (parts.length !== 2 || !env.SESSION_SECRET) return null;
-  const expected = await hmac(env.SESSION_SECRET, parts[0]);
-  const actual = fromB64url(parts[1]);
-  if (expected.length !== actual.length || !crypto.subtle.timingSafeEqual) {
-    if (b64url(expected) !== parts[1]) return null;
-  } else if (!crypto.subtle.timingSafeEqual(expected, actual)) return null;
-  let payload;
-  try { payload = JSON.parse(decoder.decode(fromB64url(parts[0]))); } catch { return null; }
+  let expected, actual, payload;
+  try {
+    expected = await hmac(env.SESSION_SECRET, parts[0]);
+    actual = fromB64url(parts[1]);
+    if (!constantTimeEqual(expected, actual)) return null;
+    payload = JSON.parse(decoder.decode(fromB64url(parts[0])));
+  } catch { return null; }
   if (!payload.sub || payload.exp < Date.now()/1000) return null;
   const user = await env.DB.prepare("SELECT id, username, role, banned, created_at FROM users WHERE id = ?").bind(payload.sub).first();
   return user && !user.banned ? user : null;
@@ -49,6 +49,12 @@ async function verifyPassword(password, stored) {
   if (scheme !== "pbkdf2" || iterations !== "210000" || !salt || !expected) return false;
   const actual = await hashPassword(password, fromB64url(salt));
   return actual === stored;
+}
+function constantTimeEqual(a,b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i=0;i<a.length;i++) diff |= a[i] ^ b[i];
+  return diff === 0;
 }
 function safeUser(user) {
   return {id:user.id, username:user.username, role:user.role, banned:!!user.banned};
