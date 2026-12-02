@@ -99,6 +99,7 @@ async function handle(request, env) {
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   const respond = (data,status=200)=>json(data,status,headers);
   const body = async()=>request.json().catch(()=>({}));
+  if (!env.DB || !env.SESSION_SECRET) return respond({error:"Сервис ещё не настроен: проверь привязку D1 и секрет SESSION_SECRET."},503);
   try {
     await ensureAdmin(env);
     if (path === "/api/health" && request.method === "GET") return respond({ok:true,database:"cloudflare-d1"});
