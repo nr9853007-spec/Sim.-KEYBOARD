@@ -23,3 +23,18 @@
 .account-user small{display:block;margin-top:5px;color:#9fc5c6}
 .account-logout{width:100%;margin-top:14px;padding:12px;border:1px solid #ffb6a444;border-radius:11px;background:#ffb6a40c;color:#ffd2c6;font-weight:800;cursor:pointer}
 @media(max-width:700px){.account-open{display:none}.account-panel{padding:25px 20px}.account-modal{align-items:center}}
+
+/* Remember-device option */
+.remember-device{display:flex!important;grid-template-columns:18px 1fr!important;align-items:center;gap:9px!important;color:#b9d8d8!important;font-size:11px!important;cursor:pointer}
+.remember-device input{width:16px!important;height:16px!important;accent-color:#8de5d0;cursor:pointer}
+
+/* Faster, clearer mobile drawer */
+.drawer-search-label{display:block;margin:0 0 7px;color:#a8d7d6;font-size:8px;font-weight:900;letter-spacing:1.3px}
+.drawer-search{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px 13px;border:1px solid #9de8e344;border-radius:12px;background:#061b2b;color:#effffc;font:600 11px Manrope,sans-serif;outline:none}
+.drawer-search:focus{border-color:#9de8d0;box-shadow:0 0 0 3px #8de5d01a}
+.drawer-quick-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 13px}
+.drawer-quick-links a{display:flex;justify-content:center;align-items:center;min-height:36px;padding:5px 3px;border:1px solid #9de8e333;border-radius:10px;background:#a8e8e510;color:#d9f6f1;text-decoration:none;text-align:center;font-size:9px;font-weight:800}
+.drawer-quick-links a:hover{border-color:#9de8d0;background:#8de5d01a}
+.drawer-no-results{margin:5px 0 12px;padding:12px;border:1px dashed #9de8e344;border-radius:10px;color:#b9d8d8;font-size:11px}
+.hub-drawer-links>a[hidden]{display:none!important}
+@media(max-width:700px){.account-open{display:none}}
