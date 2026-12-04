@@ -73,6 +73,12 @@ body:after{height:94px;border-top:0;background-color:#795033;background-image:li
 .trained-example{position:relative}.trained-pick{width:17px;height:17px;accent-color:#74d7ff;cursor:pointer}
 .trainer-disclaimer{display:block;margin-top:12px}.trained-list{max-height:320px;overflow:auto}
 @media(max-width:560px){.trainer-actions{width:100%}.trainer-actions .btn{flex:1}.trainer-source .btn{min-width:0}}
+
+.skin-export-fallback{grid-column:1/-1;margin:14px 0;padding:18px;border:1px solid #78dfff88;border-radius:20px;background:linear-gradient(145deg,#e4f8ff,#c8eafa);color:#163d55;box-shadow:0 12px 30px #082a4433;overflow:hidden}
+.skin-export-fallback p{font-size:13px;line-height:1.6;color:#42677c}
+.skin-export-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.skin-export-actions .btn{flex:1;min-width:120px;text-align:center;text-decoration:none}
+.skin-export-preview{display:block;width:min(100%,320px);height:auto;image-rendering:pixelated;background:#fff;border:1px solid #83bad0;border-radius:12px;margin:12px auto 0}
 </style></head>
 <body><div class="sky-world" aria-hidden="true"><div class="sky-cloud cloud-one"></div><div class="sky-cloud cloud-two"></div><div class="sky-cloud cloud-three"></div><div class="sky-cloud cloud-four"></div></div><div class="overworld-mobs" aria-hidden="true"><span class="over-mob sheep">🐑</span><span class="over-mob pig">🐖</span><span class="over-mob cow">🐄</span><span class="over-mob chicken">🐔</span><span class="over-mob fox">🦊</span></div><div class="wrap">
 <header class="top"><a class="brand" href="index.html">N1kmeL's Hub</a><a class="back" href="index.html">← Вернуться в хаб</a></header>
@@ -147,33 +153,32 @@ function paint(p){if(tool==="eraser")ctx.clearRect(p.x,p.y,1,1);else{ctx.fillSty
 canvas.addEventListener("pointerdown",e=>{drawing=true;canvas.setPointerCapture(e.pointerId);lastPoint=point(e);paint(lastPoint)});canvas.addEventListener("pointermove",e=>{if(!drawing)return;const p=point(e),dx=p.x-lastPoint.x,dy=p.y-lastPoint.y,steps=Math.max(Math.abs(dx),Math.abs(dy));for(let i=1;i<=steps;i++)paint({x:Math.round(lastPoint.x+dx*i/steps),y:Math.round(lastPoint.y+dy*i/steps)});lastPoint=p});function stop(){drawing=false;lastPoint=null}canvas.addEventListener("pointerup",stop);canvas.addEventListener("pointercancel",stop);
 document.getElementById("eraserBtn").onclick=()=>{tool="eraser";toolLabel.textContent="Ластик активен"};document.getElementById("brushBtn").onclick=()=>{tool="brush";toolLabel.textContent="Кисть активна"};document.getElementById("clearBtn").onclick=()=>{ctx.clearRect(0,0,size,size);refresh()};document.getElementById("templateBtn").onclick=()=>{if(confirm("Очистить текстуру и начать заново?")){ctx.clearRect(0,0,size,size);refresh()}};
 document.getElementById("uploadBtn").onclick=()=>document.getElementById("uploadInput").click();document.getElementById("uploadInput").onchange=e=>{const f=e.target.files?.[0];if(!f)return;const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{if(img.width!==img.height||![64,128].includes(img.width)){alert("Нужен PNG скина размером 64×64 или 128×128 пикселей.");URL.revokeObjectURL(url);return}setSize(img.width);ctx.clearRect(0,0,size,size);ctx.imageSmoothingEnabled=false;ctx.drawImage(img,0,0,size,size);refresh();URL.revokeObjectURL(url);e.target.value=""};img.onerror=()=>{alert("Не удалось открыть изображение.");URL.revokeObjectURL(url)};img.src=url};
-async function downloadSkinPng(){
- const button=document.getElementById("downloadBtn"),oldLabel=button.textContent;
+function downloadSkinPng(){
+ const button=document.getElementById("downloadBtn");
  try{
-  button.disabled=true;button.textContent="⏳ Подготовка PNG…";
-  const exportCanvas=document.createElement("canvas");exportCanvas.width=size;exportCanvas.height=size;
-  const exportCtx=exportCanvas.getContext("2d",{willReadFrequently:false});
-  if(!exportCtx)throw new Error("Не удалось создать PNG");
-  exportCtx.imageSmoothingEnabled=false;exportCtx.clearRect(0,0,size,size);exportCtx.drawImage(canvas,0,0,size,size);
-  const blob=await new Promise((resolve,reject)=>{if(!exportCanvas.toBlob){reject(new Error("PNG export not supported"));return}exportCanvas.toBlob(value=>value?resolve(value):reject(new Error("PNG blob is empty")),"image/png")});
-  const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="minecraft-skin-"+size+"x"+size+".png";a.style.display="none";
+  // Build the PNG synchronously during the user's tap; async Blob work can lose mobile download permission.
+  const dataUrl=canvas.toDataURL("image/png");
+  const fileName="minecraft-skin-"+size+"x"+size+".png";
+  const old=document.getElementById("skinExportFallback");if(old)old.remove();
+  const panel=document.createElement("div");panel.id="skinExportFallback";panel.className="skin-export-fallback";
+  const title=document.createElement("b");title.textContent="Текстура готова — "+fileName;
+  const note=document.createElement("p");note.textContent="Если файл не скачался автоматически, нажми «Сохранить PNG». На телефоне также можно зажать изображение и выбрать «Скачать изображение» или «Сохранить в Фото».";
+  const actions=document.createElement("div");actions.className="skin-export-actions";
+  const save=document.createElement("a");save.className="btn primary";save.textContent="⬇ Сохранить PNG";save.href=dataUrl;save.download=fileName;
+  const open=document.createElement("a");open.className="btn";open.textContent="Открыть изображение";open.href=dataUrl;open.target="_blank";open.rel="noopener";
+  const close=document.createElement("button");close.className="btn";close.type="button";close.textContent="Закрыть";close.onclick=()=>panel.remove();
+  const preview=document.createElement("img");preview.className="skin-export-preview";preview.src=dataUrl;preview.alt="Предпросмотр Minecraft skin PNG";
+  actions.append(save,open,close);panel.append(title,note,actions,preview);
+  const editor=document.querySelector(".editor-grid")||button.parentElement;
+  editor.append(panel);panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  // Attempt a direct, synchronous download while transient user activation is still available.
+  const a=document.createElement("a");a.href=dataUrl;a.download=fileName;a.style.display="none";
   document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),20000);
-  button.textContent="✓ PNG готов";
-  setTimeout(()=>{button.textContent=oldLabel;button.disabled=false},1800);
+  button.textContent="✓ PNG подготовлен";
+  setTimeout(()=>{button.textContent="↓ Скачать правильный PNG"},2200);
  }catch(error){
-  console.error("Skin download failed:",error);
-  try{
-   const data=canvas.toDataURL("image/png"),a=document.createElement("a");
-   a.href=data;a.download="minecraft-skin-"+size+"x"+size+".png";a.target="_blank";a.rel="noopener";
-   document.body.appendChild(a);a.click();a.remove();
-   button.textContent="PNG открыт для сохранения";
-  }catch(fallbackError){
-   alert("Браузер не разрешил скачать PNG. Попробуй открыть страницу в Chrome и нажать ещё раз.");
-   button.textContent=oldLabel;
-  }
-  setTimeout(()=>{button.disabled=false;button.textContent=oldLabel},2600);
+  console.error("Skin PNG export failed:",error);
+  alert("Не удалось создать PNG. Проверь, что текстура загружена, и попробуй ещё раз.");
  }
 }
 document.getElementById("downloadBtn").addEventListener("click",downloadSkinPng);
