@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const games=[['blockhunt','Block Hunt','🧩'],['neonshards','Neon Shards','🔷'],['keystorm','KeyStorm','⌨️'],['literary','Литературный знаток','📚'],['cosmic','Космический выживальщик','🚀'],['shawarma','Shawarma Master','🌯'],['tictactoe','Крестики-нолики','❎'],['reaction','Реакция!','⚡'],['duet','ДУЭТ','🌓'],['coloring','Разукрасить','🎨'],['neonsnake','NEON SNAKE: Глитч','🐍'],['minigolf','Mini Golf','⛳'],['neonpong','Пончик-Понг','🍩']];
+const games=[['blockhunt','Block Hunt','🧩'],['neonshards','Neon Shards','🔷'],['keystorm','KeyStorm','⌨️'],['literary','Литературный знаток','📚'],['cosmic','Космический выживальщик','🚀'],['shawarma','Shawarma Master','🌯'],['tictactoe','Крестики-нолики','❎'],['reaction','Реакция!','⚡'],['duet','ДУЭТ','🌓'],['neonsnake','NEON SNAKE: Глитч','🐍'],['minigolf','Mini Golf','⛳'],['neonpong','Пончик-Понг','🍩']];
 const root=document.querySelector('#gameRatings'),status=document.querySelector('#status'),KEY='n1kmel_hub_local_records_v1',SESSION='n1kmel_hub_local_session_v1',GUEST='n1kmel_hub_guest_v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function user(){try{const raw=sessionStorage.getItem(SESSION)||localStorage.getItem(SESSION);return raw?JSON.parse(raw):null}catch{return null}}
