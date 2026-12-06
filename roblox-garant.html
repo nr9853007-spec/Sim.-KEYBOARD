@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11142c">
+<title>Roblox Garant — N1kmeL's Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1022;--panel:#151d38;--line:#a9c5ff24;--ink:#f4f6ff;--muted:#a9b5d4;--blue:#8bdcff;--pink:#ff8bc8;--gold:#ffdc88}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0,#294b8b66,transparent 36%),radial-gradient(ellipse at 90% 30%,#843c9160,transparent 34%),var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:3}
+.brand{font-weight:1000;letter-spacing:-.6px}.brand span{color:var(--blue)}.back{font-size:11px;color:var(--blue);font-weight:900}
+.hero{position:relative;overflow:hidden;margin:38px 0 25px;padding:clamp(28px,6vw,65px);border:1px solid #a9c5ff40;border-radius:30px;background:linear-gradient(120deg,#172e5c 0%,#3d2872 48%,#742d76 100%);box-shadow:0 28px 80px #02061788}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #d5e8ff40;border-radius:50%;width:340px;height:340px;right:-65px;top:-180px;animation:orbit 18s linear infinite}.hero:after{width:230px;height:230px;right:80px;top:-115px;animation-duration:12s;animation-direction:reverse}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.kicker{font-size:9px;letter-spacing:2.4px;font-weight:1000;color:#d4eaff}.hero h1{position:relative;margin:15px 0 13px;font-size:clamp(42px,8vw,82px);letter-spacing:-4px;line-height:.98}.hero h1 span{color:var(--gold)}.hero p{position:relative;max-width:620px;color:#e3e5ff;font-size:13px;line-height:1.9}
+.actions{position:relative;display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border-radius:13px;background:linear-gradient(100deg,#a8e8ff,#c9b5ff);color:#152044;font-size:11px;font-weight:1000;box-shadow:0 9px 24px #080d2c66;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px #080d2c88}.btn.ghost{background:#ffffff12;border:1px solid #ffffff3a;color:white;box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 45px}.stat{padding:18px;border:1px solid var(--line);border-radius:17px;background:#131d37c9;text-align:center}.stat b{display:block;font-size:24px;color:var(--gold)}.stat small{font-size:9px;color:var(--muted);font-weight:800;letter-spacing:1px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 18px}.section-head h2{margin:0;font-size:clamp(25px,4vw,36px);letter-spacing:-1.5px}.section-head p{max-width:410px;margin:0;color:var(--muted);font-size:10px;line-height:1.7}
+.notice{margin:15px 0 20px;padding:14px 16px;border:1px solid #ffdc8860;border-radius:14px;background:#ffdc8810;color:#f8e6b9;font-size:10px;line-height:1.7}.notice b{color:#ffe8a8}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.review{position:relative;overflow:hidden;padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#172342,#111a31);transition:transform .25s,border-color .25s,box-shadow .25s;animation:rise .6s both}
+.review:nth-child(3n+2){animation-delay:.08s}.review:nth-child(3n){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.review:hover{transform:translateY(-5px);border-color:#9bdcff88;box-shadow:0 16px 38px #03081677}
+.review-top{display:flex;align-items:center;gap:11px}.avatar{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#75d7ff,#b69aff);color:#172043;font-size:17px;font-weight:1000}.buyer{flex:1;min-width:0}.buyer b{display:block;font-size:11px}.buyer small{display:block;margin-top:3px;color:var(--muted);font-size:8px}.stars{color:var(--gold);letter-spacing:2px;font-size:13px;white-space:nowrap}.game-tag{display:inline-flex;margin-top:14px;padding:6px 9px;border-radius:99px;background:#9bdcff17;color:#a8e5ff;font-size:8px;font-weight:1000;letter-spacing:.7px}.review p{margin:11px 0 0;color:#d6def3;font-size:10px;line-height:1.8}
+.guarantee{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:48px 0}.step{padding:20px;border:1px solid var(--line);border-radius:18px;background:#131d37}.step i{display:grid;place-items:center;width:37px;height:37px;border-radius:12px;background:#9bdcff1c;color:var(--blue);font-style:normal;font-weight:1000}.step b{display:block;margin:13px 0 7px;font-size:12px}.step p{margin:0;color:var(--muted);font-size:9px;line-height:1.8}
+.cta{margin:30px 0 60px;padding:30px;border:1px solid #a9c5ff40;border-radius:22px;background:linear-gradient(110deg,#1b315b,#42275f);display:flex;align-items:center;justify-content:space-between;gap:18px}.cta h2{margin:0 0 8px;font-size:23px}.cta p{margin:0;color:#c1cce8;font-size:10px;line-height:1.7}
+footer{padding:22px 0;border-top:1px solid var(--line);color:#8794b6;font-size:9px;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:700px){header{height:65px}.hero{margin-top:22px;border-radius:22px}.stats{gap:7px}.stat{padding:13px 6px}.stat b{font-size:19px}.stat small{font-size:7px}.section-head{display:block}.section-head p{margin-top:8px}.review-grid{grid-template-columns:1fr}.guarantee{grid-template-columns:1fr;margin:32px 0}.cta{align-items:flex-start;flex-direction:column}.hero h1{letter-spacing:-2px}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><div class="wrap">
+<header><a class="brand" href="index.html">N1kmeL's <span>Hub</span> · Roblox</a><a class="back" href="index.html">← Вернуться в хаб</a></header>
+<main>
+<section class="hero"><div class="kicker">N1KMEL'S HUB · SAFE DEALS</div><h1>ROBLOX <span>GARANT</span></h1><p>Отдельная зона Roblox для сделок и отзывов по Adopt Me и Murder Mystery 2. Сначала согласуйте условия, затем подтвердите каждый шаг с гарантом.</p><div class="actions"><a class="btn" href="https://t.me/N1kmeL" target="_blank" rel="noopener">Связаться с гарантом ↗</a><a class="btn ghost" href="#reviews">Посмотреть отзывы ↓</a></div></section>
+<div class="stats"><div class="stat"><b>2</b><small>ИГРЫ</small></div><div class="stat"><b>★★★★★</b><small>ПРИМЕР РЕЙТИНГА</small></div><div class="stat"><b>24/7</b><small>ЗАЯВКИ В TELEGRAM</small></div></div>
+<section id="reviews"><div class="section-head"><h2>Отзывы покупателей</h2><p>Подборка отзывов для оформления страницы. Перед публикацией замени примеры на настоящие отзывы с разрешения покупателей.</p></div>
+<div class="notice"><b>Важно:</b> карточки ниже — демонстрационные тексты, не подтверждённые отзывы реальных покупателей. Они нужны только как макет дизайна; не публикуй их как реальные сделки.</div>
+<div class="review-grid" id="reviewGrid"></div></section>
+<section class="guarantee"><article class="step"><i>01</i><b>Обсудите сделку</b><p>Уточните игру, предмет, стоимость и никнеймы участников до начала обмена.</p></article><article class="step"><i>02</i><b>Подтвердите условия</b><p>Сверьте детали в одном чате и не переходите по подозрительным ссылкам.</p></article><article class="step"><i>03</i><b>Завершите обмен</b><p>Следуйте согласованному порядку и сохраняйте подтверждения сделки.</p></article></section>
+<section class="cta"><div><h2>Нужен гарант для Roblox?</h2><p>Напиши в Telegram и заранее укажи игру и краткие условия сделки.</p></div><a class="btn" href="https://t.me/N1kmeL" target="_blank" rel="noopener">Написать @N1kmeL ↗</a></section>
+</main><footer><span>© 2026 N1kmeL's Hub · Roblox Garant</span><span>Adopt Me · Murder Mystery 2</span></footer>
+</div>
+<script>
+(()=>{const guest=sessionStorage.getItem("n1kmel_hub_guest_v1")==="1",raw=sessionStorage.getItem("n1kmel_hub_local_session_v1")||localStorage.getItem("n1kmel_hub_local_session_v1");let session=null;try{session=JSON.parse(raw||"null")}catch{}if(guest||!session?.username){location.replace("index.html#account");return;}
+const reviews=[
+["A","Игрок · пример","Adopt Me",5,"Всё прошло спокойно, условия заранее обсудили. Спасибо за понятную коммуникацию!"],
+["M","Игрок · пример","Murder Mystery 2",5,"Обмен прошёл по согласованному плану, все детали были понятны."],
+["R","Игрок · пример","Adopt Me",5,"Быстро ответили на вопросы и помогли разобраться с порядком сделки."],
+["K","Игрок · пример","Murder Mystery 2",5,"Понравилось, что перед обменом ещё раз сверили предметы и условия."],
+["L","Игрок · пример","Adopt Me",5,"Всё объяснили простыми словами, общение было вежливым."],
+["S","Игрок · пример","Murder Mystery 2",4,"В целом всё хорошо, но пришлось немного подождать ответа."],
+["N","Игрок · пример","Adopt Me",5,"Условия были понятны заранее, сделка прошла без путаницы."],
+["D","Игрок · пример","Murder Mystery 2",5,"Спасибо за помощь с организацией обмена и подтверждением деталей."],
+["V","Игрок · пример","Adopt Me",5,"Ответили на вопросы и спокойно провели по всем этапам."],
+["T","Игрок · пример","Murder Mystery 2",5,"Хорошая коммуникация, перед завершением всё ещё раз проверили."]
+];
+const grid=document.getElementById("reviewGrid");reviews.forEach(([initial,name,game,rating,body])=>{const card=document.createElement("article");card.className="review";const top=document.createElement("div");top.className="review-top";const avatar=document.createElement("span");avatar.className="avatar";avatar.textContent=initial;const buyer=document.createElement("div");buyer.className="buyer";const b=document.createElement("b");b.textContent=name;const small=document.createElement("small");small.textContent="Демонстрационный отзыв";buyer.append(b,small);const stars=document.createElement("span");stars.className="stars";stars.textContent="★".repeat(rating)+"☆".repeat(5-rating);top.append(avatar,buyer,stars);const tag=document.createElement("span");tag.className="game-tag";tag.textContent=game;const p=document.createElement("p");p.textContent=body;card.append(top,tag,p);grid.append(card)});
+})();
+</script></body></html>
