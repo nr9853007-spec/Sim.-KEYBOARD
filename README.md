@@ -22,8 +22,8 @@ N1kmeL's Hub — статический игровой веб-портал, ко
 - `ratings.html` — страница рейтинга игр.
 - `neon-shards.html` — игра Neon Shards.
 - `minecraft.html` — отдельная Minecraft Zone: модатека, Skin Studio и генератор скинов.
-- `roblox-garant.html` — отдельная Roblox Garant с демонстрационными карточками отзывов.
-- `assets/minecraft/` — авторские SVG-иллюстрации мобов для Minecraft Zone.
+- `roblox-garant.html` — отдельная Roblox Garant; отзывы публикуются только после подтверждения реальными покупателями.
+- `assets/minecraft/` — авторские SVG-иллюстрации мобов и карточек товаров Minecraft Zone.
 - `project.html` — характеристика проекта.
 - `docs.html` — документация.
 - `terms.html` — пользовательское соглашение.
