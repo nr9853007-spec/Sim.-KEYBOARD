@@ -755,7 +755,50 @@ body{background:radial-gradient(ellipse at 12% 8%,#17436a55 0,transparent 34%),r
 @media(max-width:390px){.instruction-screen{min-height:570px}.demo-body{grid-template-columns:70px 1fr}.demo-sidebar b{font-size:6px}.demo-brand span{font-size:7px}.demo-toplinks i:nth-child(2){display:none}.instruction-time{display:none}}
 @media(prefers-reduced-motion:reduce){.instruction-screen:before,.instruction-player.is-playing .instruction-caption{animation:none!important}.demo-window,.demo-game,.demo-sidebar b,.demo-cursor,.instruction-controls button,.instruction-progress span,.instruction-caption{transition:none!important}}
 </style>
-</head>
+
+<style id="hub-cinematic-tour-upgrade">
+.instruction-section{padding:88px 0 96px}
+.instruction-heading{margin-bottom:32px}
+.instruction-heading h2{background:linear-gradient(100deg,#f3fffb,#9eeedc 48%,#a7d7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.instruction-player{position:relative;padding:18px;border:1px solid #a7f3dc55;border-radius:28px;background:radial-gradient(ellipse at 50% 0,#1b52604d,transparent 55%),linear-gradient(145deg,#102b38,#071421 70%,#102d2b);box-shadow:0 34px 95px #010811bb,inset 0 1px #ffffff20}
+.instruction-player:before{content:"";position:absolute;inset:7px;border:1px solid #d5fff00d;border-radius:22px;pointer-events:none}
+.instruction-player-top{padding:4px 8px 16px;letter-spacing:2.2px}
+.instruction-screen{position:relative;min-height:0;aspect-ratio:16/9;padding:5.2% 5.4%;border-radius:20px;border-color:#a8f4dc55;background:radial-gradient(ellipse at 78% 12%,#3f9f9a66,transparent 35%),radial-gradient(ellipse at 10% 88%,#285d9c55,transparent 40%),linear-gradient(145deg,#102c43,#071625 65%,#0b342d);box-shadow:inset 0 0 80px #020a18aa,0 16px 38px #02091477;isolation:isolate}
+.instruction-screen:after{content:"";position:absolute;z-index:5;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,#06132100 55%,#0613216b 100%),repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 5px);opacity:.48;mix-blend-mode:screen}
+.instruction-screen .demo-window{max-width:980px;border-radius:17px;border-color:#b6f4e977;box-shadow:0 28px 65px #020914bb,0 0 0 1px #d5fff01a,inset 0 1px #ffffff22;transform-origin:50% 48%;transition:transform 1.15s cubic-bezier(.16,1,.3,1),filter .8s,box-shadow .8s}
+.instruction-player.is-playing .demo-window{animation:tourCameraDrift 8s ease-in-out infinite alternate}
+.instruction-player.is-playing .demo-cursor{animation:tourCursorPulse 1.6s ease-in-out infinite}
+@keyframes tourCameraDrift{0%{transform:perspective(1300px) rotateX(1.6deg) rotateY(-.5deg) scale(1)}100%{transform:perspective(1300px) rotateX(-.8deg) rotateY(.8deg) scale(1.018)}}
+@keyframes tourCursorPulse{0%,100%{filter:drop-shadow(0 0 0 #9debdc00);scale:1}50%{filter:drop-shadow(0 0 10px #9debdcaa);scale:1.13}}
+.instruction-player .demo-window:after{content:"";position:absolute;z-index:8;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#e0fff00c 48%,transparent 72%);transform:translateX(-120%);transition:transform 1.2s ease}
+.instruction-player.is-playing .demo-window:after{transform:translateX(120%)}
+.instruction-player .demo-topbar{background:linear-gradient(90deg,#1b4052,#102a40);border-bottom-color:#b6f4e926}
+.instruction-player .demo-content{position:relative}
+.instruction-player .demo-welcome{animation:tourContentEnter .8s both}
+.instruction-player[data-step="0"] .demo-window{transform:perspective(1300px) rotateX(0) scale(1.015)}
+.instruction-player[data-step="1"] .demo-window{transform:perspective(1300px) rotateY(-1deg) scale(1.02)}
+.instruction-player[data-step="2"] .demo-window{transform:perspective(1300px) rotateY(1deg) rotateX(.6deg) scale(1.025)}
+.instruction-player[data-step="3"] .demo-window{transform:perspective(1300px) rotateX(-.5deg) scale(1.035);box-shadow:0 30px 75px #020914bb,0 0 35px #6de6bd22}
+.instruction-player[data-step="4"] .demo-window{transform:perspective(1300px) rotateY(-1.5deg) scale(1.025)}
+.instruction-player[data-step="5"] .demo-window{transform:perspective(1300px) rotateY(1deg) scale(1.02)}
+.instruction-player[data-step="6"] .demo-window{transform:perspective(1300px) rotateX(1deg) scale(1.02)}
+.instruction-player[data-step="7"] .demo-window{transform:perspective(1300px) rotateY(-1deg) scale(1.035);box-shadow:0 30px 75px #020914bb,0 0 38px #a77dff24}
+@keyframes tourContentEnter{from{opacity:.45;translate:0 8px}to{opacity:1;translate:0 0}}
+.instruction-caption{left:5.4%;right:5.4%;bottom:5.2%;padding:14px 17px;border-color:#a9f3dc55;border-radius:14px;background:linear-gradient(100deg,#071725f2,#0d2635eb);box-shadow:0 15px 34px #02091488,inset 0 1px #ffffff13}
+.instruction-caption span{font-size:8px;letter-spacing:1.8px}.instruction-caption b{font-size:11px;line-height:1.65}
+.instruction-controls{gap:10px;padding:17px 4px 2px}
+.instruction-controls button{width:42px;height:42px;border-radius:12px}
+.instruction-controls .instruction-play{min-width:132px;font-size:10px;letter-spacing:.2px}
+.instruction-progress{position:relative;gap:6px;min-width:70px}
+.instruction-progress span{height:5px;border-radius:8px;background:#d9f9f01c}
+.instruction-progress span.active{background:#a2f1d8;box-shadow:0 0 13px #9debdc99}
+.instruction-progress-fill{height:5px!important;border-radius:8px!important;background:linear-gradient(90deg,#b3ffdb,#80dcff)!important;box-shadow:0 0 13px #9debdc99}
+.instruction-time{min-width:92px;font-size:9px;color:#b1d6d1}
+.instruction-player[data-step="7"] .instruction-caption span{color:#d9b8ff}
+@media(max-width:700px){.instruction-section{padding:54px 0 62px}.instruction-player{padding:9px;border-radius:19px}.instruction-screen{aspect-ratio:9/13;min-height:0;padding:5% 4%;display:flex;align-items:flex-start}.instruction-screen .demo-window{width:100%;margin-top:4%;border-radius:12px}.instruction-screen .demo-body{min-height:0}.instruction-caption{left:4%;right:4%;bottom:4%;padding:10px 11px}.instruction-caption b{font-size:9px}.instruction-controls{gap:6px;padding-top:11px}.instruction-controls button{width:34px;height:34px}.instruction-controls .instruction-play{min-width:0;padding:0 10px}.instruction-time{min-width:58px;font-size:7px}.instruction-progress{gap:3px}.instruction-progress span,.instruction-progress-fill{height:4px!important}}
+@media(max-width:420px){.instruction-screen{aspect-ratio:9/14}.instruction-controls .instruction-play{font-size:8px}.instruction-time{display:none}}
+@media(prefers-reduced-motion:reduce){.instruction-player.is-playing .demo-window,.instruction-player.is-playing .demo-cursor,.instruction-player .demo-welcome{animation:none!important}.instruction-player .demo-window:after{display:none}}
+</style></head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
 <div class="winter-snow snow-a" aria-hidden="true"></div><div class="winter-snow snow-b" aria-hidden="true"></div><div class="winter-snow snow-c" aria-hidden="true"></div>
@@ -1247,9 +1290,10 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
   {title:'04 · Minecraft Zone и модатека',text:'Перейди в Minecraft Zone. В модатеке можно посмотреть описания дополнений, цены и контакты продавца.',eyebrow:'03 / MINECRAFT ZONE',heading:'Модатека и Skin Studio',desc:'Сравнивай назначение и совместимость дополнений.',search:'Модатека · Версия игры · Продавец',callout:'Перед покупкой уточни версию Minecraft, условия установки и все детали напрямую у продавца.',cursor:'84%',top:'68%',nav:3},
   {title:'05 · Создание собственного скина',text:'Открой Skin Studio: рисуй по UV-текстуре или модели, меняй цвета, используй генератор и экспортируй PNG.',eyebrow:'04 / SKIN STUDIO',heading:'Создай свой образ',desc:'Рисуй мышью или пальцем и сразу смотри результат на 3D-модели.',search:'Кисть · Палитра · 3D-просмотр · PNG',callout:'На телефоне рисуй пальцем. Перетаскивай модель, чтобы осмотреть скин со всех сторон.',cursor:'58%',top:'75%',nav:3},
   {title:'06 · Аккаунт, профиль и рекорды',text:'В аккаунте доступны вход и регистрация. Раздел рейтингов показывает таблицы рекордов там, где они поддерживаются.',eyebrow:'05 / YOUR PLAYER PROFILE',heading:'Следи за своим прогрессом',desc:'Используй личный профиль и игровые таблицы рекордов.',search:'Аккаунт · Профиль · Топ игроков',callout:'Используй только свой пароль и не сообщай его другим. Часть функций доступна в гостевом режиме.',cursor:'20%',top:'25%',nav:4},
-  {title:'07 · Обновления и помощь',text:'Заглядывай в историю обновлений и разделы проекта, чтобы узнавать о новых функциях и изменениях.',eyebrow:'06 / WHAT’S NEW',heading:'Оставайся в курсе',desc:'Следи за обновлениями и сообщай об ошибках автору проекта.',search:'Обновления · О проекте · Обратная связь',callout:'Если заметил ошибку или хочешь предложить улучшение, используй контакт автора, указанный на сайте.',cursor:'17%',top:'28%',nav:5}
+  {title:'07 · Обновления и помощь',text:'Заглядывай в историю обновлений и разделы проекта, чтобы узнавать о новых функциях и изменениях.',eyebrow:'06 / WHAT’S NEW',heading:'Оставайся в курсе',desc:'Следи за обновлениями и сообщай об ошибках автору проекта.',search:'Обновления · О проекте · Обратная связь',callout:'Если заметил ошибку или хочешь предложить улучшение, используй контакт автора, указанный на сайте.',cursor:'17%',top:'28%',nav:5},
+  {title:'08 · Roblox Garant и отзывы',text:'В Roblox Garant изучи порядок взаимодействия, заранее согласуй условия и посмотри опубликованные отзывы. Оценки показываются только тогда, когда их действительно оставил покупатель.',eyebrow:'07 / ROBLOX GARANT',heading:'Проверяй детали до сделки',desc:'Контакты, порядок действий и честные отзывы без выдуманных оценок.',search:'Roblox Garant · Условия · Отзывы',callout:'Не передавай пароль или коды подтверждения. Сверяй никнеймы и условия до любого обмена.',cursor:'76%',top:'70%',nav:4}
  ];
- const duration=5200,total=duration*scenes.length;
+ const duration=6800,total=duration*scenes.length;
  let current=0,elapsed=0,startedAt=0,timer=null,playing=false,hasAutoStarted=false;
  const format=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
  const updateClock=()=>{const overall=current*duration+elapsed;time.textContent=format(overall)+' / '+format(total);fill.style.width=Math.min(100,overall/total*100)+'%'};
