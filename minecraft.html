@@ -140,15 +140,54 @@ body:after{height:94px;border-top:0;background-color:#795033;background-image:li
 .canvas-wrap,.viewer-stage{box-shadow:inset 0 1px #ffffff66,0 8px 24px #17465b14}
 @media(max-width:700px){.wrap{width:min(1160px,calc(100% - 24px))}.hero{padding-top:35px}.tabs{margin-inline:-4px}.tab{padding:11px 13px}.section{padding-top:26px}.studio{gap:12px}}
 @media(prefers-reduced-motion:reduce){.section{animation:none!important}}
+<style id="minecraft-zone-refresh-2026">
+/* A calmer block-world footer: stone tiles instead of a thick grass strip */
+body:after{
+ height:76px;border-top:0;
+ background-color:#667b87;
+ background-image:
+  linear-gradient(180deg,#9bb4bd 0 7px,#718b97 7px 13px,transparent 13px),
+  linear-gradient(90deg,transparent 0 31px,#526873 31px 33px,transparent 33px),
+  linear-gradient(0deg,transparent 0 30px,#526873 30px 32px,transparent 32px),
+  linear-gradient(135deg,#8299a2 25%,#718791 25% 50%,#8299a2 50% 75%,#718791 75%);
+ background-size:100% 100%,64px 32px,64px 32px,64px 64px;
+ background-position:0 0,0 13px,0 13px,0 13px;
+ box-shadow:0 -8px 24px #244b5a44,inset 0 1px #d5f4ff88;
+}
+.overworld-mobs{bottom:4px;height:68px}
+.over-mob{filter:drop-shadow(0 5px 2px #173a2466)}
+/* Product cards enter with a soft stagger and a subtle moving highlight */
+.mod-card{
+ position:relative;overflow:hidden;
+ animation:modCardReveal .62s cubic-bezier(.2,.8,.2,1) both;
+}
+.mod-card:nth-child(2){animation-delay:.08s}
+.mod-card:nth-child(3){animation-delay:.16s}
+.mod-card:nth-child(4){animation-delay:.24s}
+.mod-card:before{
+ content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
+ background:linear-gradient(112deg,transparent 22%,#ffffff35 48%,transparent 68%);
+ transform:translateX(-130%);transition:transform .75s ease;
+}
+.mod-card:hover:before{transform:translateX(130%)}
+.mod-card:hover{transform:translateY(-7px) scale(1.012);border-color:#3d9fc6;box-shadow:0 22px 42px #17465b36,inset 0 1px #fff}
+.mod-visual img{transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .65s ease}
+.mod-card:hover .mod-visual img{transform:scale(1.09);filter:saturate(1.13)}
+@keyframes modCardReveal{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){body:after{height:60px}.overworld-mobs{height:55px}.mod-card:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){
+ .mod-card,.mod-card:before,.mod-visual img{animation:none!important;transition:none!important}
+ .mod-card:hover{transform:none}
+}
 </style></head>
 <body><div class="sky-world" aria-hidden="true"><div class="sky-cloud cloud-one"></div><div class="sky-cloud cloud-two"></div><div class="sky-cloud cloud-three"></div><div class="sky-cloud cloud-four"></div></div><div class="overworld-mobs" aria-hidden="true"><img class="mob-creature sheep" src="assets/minecraft/sheep.svg" alt=""><img class="mob-creature pig" src="assets/minecraft/pig.svg" alt=""><img class="mob-creature cow" src="assets/minecraft/cow.svg" alt=""><img class="mob-creature chicken" src="assets/minecraft/chicken.svg" alt=""><img class="mob-creature fox" src="assets/minecraft/fox.svg" alt=""></div><div class="wrap">
 <header class="top"><a class="brand" href="index.html">N1kmeL's Hub</a><a class="back" href="index.html">← Вернуться в хаб</a></header>
-<section class="hero"><div><span class="tag">MINECRAFT CREATIVE LAB</span><h1>Minecraft <span>Zone</span></h1><p>Моды, инструменты и творческие возможности Minecraft — выбирай дополнения и создавай собственные скины.</p></div><div class="hero-pick" aria-hidden="true">⛏️</div></section>
+<section class="hero"><div><span class="tag">MINECRAFT CREATIVE LAB</span><h1>Minecraft <span>Zone</span></h1><p>Твоя мастерская Minecraft: изучай авторские моды, выбирай полезные инструменты и создавай уникальные скины. Всё нужное для творчества — в одном месте.</p></div><div class="hero-pick" aria-hidden="true">⛏️</div></section>
 <nav class="tabs" aria-label="Разделы Minecraft">
 <button class="tab active" data-tab="modataka">🧩 Модатека</button><button class="tab" data-tab="studio">🎨 Студия скинов</button>
 </nav>
 <main>
-<section class="section active" id="modataka"><div class="head"><div><div class="kicker">MARKETPLACE</div><h2>Модатека</h2></div><p class="sub">Каталог модов с ценами в Telegram Stars и контактами продавцов. Каталог доступен для просмотра всем вошедшим пользователям.</p></div>
+<section class="section active" id="modataka"><div class="head"><div><div class="kicker">MARKETPLACE</div><h2>Модатека</h2></div><p class="sub">Открывай авторские дополнения, смотри назначение и совместимость, а затем переходи к продавцу за подробностями. Перед покупкой уточняй версию игры и условия установки.</p></div>
 <div class="mod-grid" id="modGrid"></div>
 <details class="panel admin-panel" id="adminPanel"><summary>✦ Панель владельца — добавить мод в продажу</summary><form id="modForm" class="form-grid">
 <input class="field" name="name" placeholder="Название мода" required maxlength="70"><input class="field" name="price" placeholder="Цена, например 50 ⭐" required maxlength="30">
