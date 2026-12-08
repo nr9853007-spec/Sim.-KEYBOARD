@@ -1,1 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#172b55"/><stop offset=".55" stop-color="#315f9d"/><stop offset="1" stop-color="#8d75c8"/></linearGradient><linearGradient id="metal" x2="1" y2="1"><stop stop-color="#e4f8ff"/><stop offset="1" stop-color="#75b9d8"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="14"/></filter></defs><rect width="800" height="500" rx="28" fill="url(#bg)"/><circle cx="620" cy="120" r="160" fill="#d6e8ff" opacity=".12"/><ellipse cx="405" cy="408" rx="150" ry="26" fill="#09152d" opacity=".48" filter="url(#shadow)"/><g transform="translate(285 65)"><path d="M112 12l18-38 28 38M220 12l30-38 14 46" fill="none" stroke="#d5f4ff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><rect x="54" y="20" width="220" height="190" rx="36" fill="url(#metal)" stroke="#f1fbff" stroke-width="12"/><rect x="82" y="58" width="164" height="88" rx="22" fill="#172c50"/><circle cx="126" cy="101" r="17" fill="#72e6ff"/><circle cx="202" cy="101" r="17" fill="#72e6ff"/><path d="M135 125q29 23 58 0" fill="none" stroke="#b8efff" stroke-width="9" stroke-linecap="round"/><rect x="96" y="210" width="136" height="116" rx="25" fill="#4c83b6" stroke="#d5f4ff" stroke-width="10"/><path d="M120 240h88M120 270h88" stroke="#a9eaff" stroke-width="9" stroke-linecap="round"/><path d="M54 235l-44 50M274 235l44 50" stroke="#d5f4ff" stroke-width="17" stroke-linecap="round"/><path d="M133 326l-18 48M196 326l18 48" stroke="#d5f4ff" stroke-width="19" stroke-linecap="round"/><rect x="97" y="367" width="42" height="16" rx="8" fill="#ffe4a2"/><rect x="190" y="367" width="42" height="16" rx="8" fill="#ffe4a2"/></g><g fill="#e2f5ff"><path d="M150 95l8 24 24 8-24 8-8 24-8-24-24-8 24-8z"/><path d="M660 315l7 20 20 7-20 7-7 20-7-20-20-7 20-7z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+<title id="title">Бот Ходила — mesh robot</title><desc id="desc">Стилизованный робот с геометрической сеткой на тёмном технологичном фоне</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10263a"/><stop offset=".55" stop-color="#174b59"/><stop offset="1" stop-color="#142d49"/></linearGradient>
+ <linearGradient id="shell" x2=".9" y2="1"><stop stop-color="#d8fff1"/><stop offset=".48" stop-color="#7edacb"/><stop offset="1" stop-color="#3b91a0"/></linearGradient>
+ <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#b9fff0"/><stop offset="1" stop-color="#36788c"/></linearGradient>
+ <pattern id="mesh" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 0H22V22H0Z M0 0L22 22 M22 0L0 22" fill="none" stroke="#b9fff0" stroke-opacity=".22" stroke-width="1"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<rect width="800" height="500" rx="28" fill="url(#bg)"/>
+<path d="M0 370H800M0 410H800M120 0V500M680 0V500" stroke="#91e9df" stroke-opacity=".08" stroke-width="1"/>
+<g fill="none" stroke="#8fffe1" stroke-opacity=".18"><path d="M40 95L210 25 330 115 500 35 750 125M45 310L180 225 330 310 520 215 760 315" stroke-width="2"/><circle cx="210" cy="25" r="5"/><circle cx="500" cy="35" r="5"/><circle cx="180" cy="225" r="5"/><circle cx="520" cy="215" r="5"/></g>
+<ellipse cx="400" cy="426" rx="145" ry="22" fill="#061421" opacity=".7" filter="url(#shadow)"/>
+<g transform="translate(270 56)">
+ <path d="M130 24V-5M226 24V-5" stroke="#a9fff0" stroke-width="10" stroke-linecap="round"/>
+ <circle cx="130" cy="-9" r="12" fill="#b9fff0"/><circle cx="226" cy="-9" r="12" fill="#b9fff0"/>
+ <rect x="42" y="25" width="270" height="205" rx="38" fill="url(#shell)" stroke="#d9fff6" stroke-width="9"/>
+ <rect x="42" y="25" width="270" height="205" rx="38" fill="url(#mesh)"/>
+ <rect x="73" y="62" width="208" height="112" rx="23" fill="#102b43" stroke="#75cbbb" stroke-width="5"/>
+ <path d="M95 82H258M95 153H258" stroke="#9effe5" stroke-opacity=".2" stroke-width="2"/>
+ <circle cx="132" cy="116" r="18" fill="#72f5e1"/><circle cx="222" cy="116" r="18" fill="#72f5e1"/>
+ <circle cx="132" cy="116" r="7" fill="#f3fffb"/><circle cx="222" cy="116" r="7" fill="#f3fffb"/>
+ <path d="M154 148Q177 166 200 148" fill="none" stroke="#b7fff0" stroke-width="8" stroke-linecap="round"/>
+ <rect x="94" y="231" width="166" height="130" rx="25" fill="url(#edge)" stroke="#d9fff6" stroke-width="8"/>
+ <rect x="94" y="231" width="166" height="130" rx="25" fill="url(#mesh)"/>
+ <path d="M124 270H230M124 296H230M124 322H230" stroke="#e0fff8" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+ <path d="M42 254L0 304M312 254L354 304" stroke="#a8fff0" stroke-width="18" stroke-linecap="round"/>
+ <path d="M135 361L119 405M218 361L234 405" stroke="#a8fff0" stroke-width="21" stroke-linecap="round"/>
+ <path d="M96 406H142M211 406H257" stroke="#d8fff5" stroke-width="15" stroke-linecap="round"/>
+</g>
+<g fill="#b9fff0"><path d="M125 95l8 24 24 8-24 8-8 24-8-24-24-8 24-8z"/><path d="M665 325l7 20 20 7-20 7-7 20-7-20-20-7 20-7z"/></g>
+<text x="400" y="468" text-anchor="middle" fill="#b9f5e7" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="4">BOT HODILA / MESH SYSTEM</text>
+</svg>
