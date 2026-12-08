@@ -1263,5 +1263,21 @@ paint();rotation=setInterval(rotate,5200);open.addEventListener('click',show);cl
 @media(max-width:600px){.mod-ad-strip{grid-template-columns:34px minmax(0,1fr)!important;padding:13px!important;gap:10px!important}.mod-ad-stars{width:34px;height:34px;border-radius:11px;font-size:17px}.mod-ad-open{grid-column:2;justify-self:start;min-height:40px;padding:0 13px!important}.mod-ad-copy small{font-size:9px!important}.mods-sheet-actions{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){.mod-ad-dots i,.mod-ad-copy{transition:none!important}}
 </style>
+<style id="hub-promo-card-fix">
+.mod-ad-strip{display:grid!important;grid-template-columns:42px minmax(0,1fr) max-content!important;align-items:center!important;gap:14px!important;min-height:112px!important}
+.mod-ad-open{position:static!important;align-self:center!important;justify-self:end!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-width:132px!important;min-height:44px!important;margin:0!important;white-space:nowrap!important;line-height:1!important;transform:none!important;animation:none!important}
+.mod-ad-open span{display:inline-block;line-height:1;transform:none!important}
+.mod-ad-copy{min-width:0;align-content:center;transition:opacity .22s ease,transform .22s ease}
+.mod-ad-copy.mod-swap{opacity:0;transform:translateY(5px)}
+.mod-ad-strip,.mod-ad-open{animation:none!important}
+.mod-ad-open:hover{transform:translateY(-2px)!important}
+.mods-sheet-product{transition:opacity .22s ease,transform .22s ease}
+.mods-sheet-product.swap{opacity:0;transform:translateY(7px)}
+@media(max-width:600px){
+ .mod-ad-strip{grid-template-columns:34px minmax(0,1fr)!important;align-items:center!important}
+ .mod-ad-open{grid-column:2;justify-self:start!important;min-width:124px!important;margin-top:3px!important}
+}
+@media(prefers-reduced-motion:reduce){.mod-ad-copy,.mods-sheet-product,.mod-ad-open{transition:none!important;animation:none!important}}
+</style>
 </body></html>
 
