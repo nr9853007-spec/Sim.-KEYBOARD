@@ -140,6 +140,7 @@ body:after{height:94px;border-top:0;background-color:#795033;background-image:li
 .canvas-wrap,.viewer-stage{box-shadow:inset 0 1px #ffffff66,0 8px 24px #17465b14}
 @media(max-width:700px){.wrap{width:min(1160px,calc(100% - 24px))}.hero{padding-top:35px}.tabs{margin-inline:-4px}.tab{padding:11px 13px}.section{padding-top:26px}.studio{gap:12px}}
 @media(prefers-reduced-motion:reduce){.section{animation:none!important}}
+</style>
 <style id="minecraft-zone-refresh-2026">
 /* A calmer block-world footer: stone tiles instead of a thick grass strip */
 body:after{
@@ -179,7 +180,66 @@ body:after{
  .mod-card,.mod-card:before,.mod-visual img{animation:none!important;transition:none!important}
  .mod-card:hover{transform:none}
 }
-</style></head>
+</style><style id="minecraft-zone-complete-redesign">
+:root{color-scheme:dark;--bg:#07130f;--panel:#0d211a;--panel2:#112a22;--mint:#9dffbd;--lime:#c8f76a;--cyan:#83e8dc;--muted:#a3bdb0;--line:#b8f4d322;--ink:#effff4}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:
+ radial-gradient(ellipse at 9% 4%,#42d88d26,transparent 34%),
+ radial-gradient(ellipse at 92% 18%,#51b7ad20,transparent 31%),
+ radial-gradient(ellipse at 60% 90%,#8cce4a12,transparent 40%),
+ repeating-linear-gradient(135deg,#ffffff03 0 1px,transparent 1px 44px),
+ #07130f;color:var(--ink)}
+body:before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.36;background:radial-gradient(ellipse at 22% 30%,#58e59b20,transparent 22%),radial-gradient(ellipse at 75% 62%,#3a9cc51b,transparent 25%);filter:blur(38px);animation:worldMesh 20s ease-in-out infinite alternate}
+body:after{display:none!important}
+.wrap{width:min(1240px,calc(100% - 48px));z-index:1}
+.top{padding:18px 22px;margin-top:12px;border:1px solid #a9ffcf24;border-radius:18px;background:#0b1c16d9;color:#effff4;box-shadow:0 12px 35px #0005,inset 0 1px #ffffff0c}
+.brand{color:#eafff0;font-size:15px;letter-spacing:-.4px}.brand:before{content:"▣";display:inline-grid;place-items:center;width:29px;height:29px;margin-right:9px;border-radius:9px;background:linear-gradient(145deg,#b8ffbd,#56cfa7);color:#103525;vertical-align:middle}
+.back{color:#9df4c5;font-size:11px}.back:hover{color:#fff}
+.hero{position:relative;overflow:hidden;grid-template-columns:minmax(0,1fr) 180px;min-height:290px;margin-top:18px;padding:48px 42px;border:1px solid #a4ffca25;border-radius:28px;background:linear-gradient(115deg,#102d20ed,#102b29e8 57%,#143a32ed);box-shadow:0 25px 65px #0004,inset 0 1px #ffffff13}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 82% 30%,#b4ffb52c,transparent 22%),linear-gradient(115deg,transparent 35%,#9affcf0a 60%,transparent 80%)}
+.hero:after{content:"";position:absolute;right:5%;bottom:-75px;width:280px;height:190px;opacity:.22;background:repeating-linear-gradient(90deg,#9df4c5 0 14px,transparent 14px 28px),repeating-linear-gradient(0deg,#9df4c5 0 14px,transparent 14px 28px);mask-image:linear-gradient(0deg,#000,transparent);transform:perspective(220px) rotateX(38deg)}
+.hero>div{position:relative;z-index:1}.tag{border-color:#9df4c555;background:#9df4c511;color:#baffd2;letter-spacing:2.2px}
+.hero h1{font-size:clamp(42px,6.6vw,76px);letter-spacing:-4px;color:#f2fff5;text-shadow:0 5px 30px #67e9a522}.hero h1 span{background:linear-gradient(95deg,#a8ffbb,#7be6d6 58%,#b5ee78);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{max-width:680px;color:#b4cfc0;font-size:13px;line-height:1.9}.hero-pick{font-size:102px;filter:drop-shadow(0 18px 25px #70e8a355);animation:pickFloat 4.5s ease-in-out infinite}
+.tabs{top:8px;margin-top:14px;padding:10px;border:1px solid #a9ffcf27;border-radius:17px;background:#091b15eF;box-shadow:0 15px 34px #0004}
+.tab{padding:13px 19px;border:1px solid transparent;border-radius:12px;color:#a1b9aa;font-size:10px;letter-spacing:.2px}
+.tab:hover{background:#9df4c511;color:#eaffef}.tab.active{border-color:#9df4c555;background:linear-gradient(120deg,#9df4c51e,#83e8dc14);color:#caffd7;box-shadow:inset 0 1px #ffffff1b,0 6px 20px #51c88c12}
+.section{padding:42px 0 70px}.head{align-items:end;margin-bottom:26px}.kicker{color:#a7f5bf;font-size:9px;letter-spacing:2.5px}.section h2{color:#effff3;font-size:clamp(28px,4vw,40px);letter-spacing:-1.6px}.sub{max-width:490px;color:#a3bdb0;font-size:11px;line-height:1.9}
+.mod-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;perspective:1200px}
+.mod-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-width:0;padding:13px;border:1px solid #b5f6d52c;border-radius:23px;background:linear-gradient(150deg,#142c22f5,#0b1d18f7 65%,#102b28f5);box-shadow:0 19px 42px #0005,inset 0 1px #ffffff13;transform:translateZ(0);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s;animation:meshCardEnter .85s cubic-bezier(.16,1,.3,1) both}
+.mod-card:nth-child(2){animation-delay:.09s}.mod-card:nth-child(3){animation-delay:.18s}.mod-card:nth-child(4){animation-delay:.27s}
+.mod-card:before{content:"";position:absolute;z-index:-1;inset:-40%;pointer-events:none;opacity:.5;background:radial-gradient(ellipse at 22% 20%,#b8ffb43d,transparent 34%),radial-gradient(ellipse at 78% 33%,#62e7d93b,transparent 30%),radial-gradient(ellipse at 52% 85%,#a7d85c2b,transparent 37%);background-size:140% 140%;animation:meshFlow 12s ease-in-out infinite alternate}
+.mod-card:after{content:"";position:absolute;z-index:4;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 24%,#ffffff24 47%,transparent 68%);transform:translateX(-140%);transition:transform .9s ease}
+.mod-card:hover{transform:translateY(-9px) rotateX(1deg) scale(1.012);border-color:#a8ffbd99;box-shadow:0 28px 55px #0007,0 0 30px #62e7b51a,inset 0 1px #ffffff25}
+.mod-card:hover:after{transform:translateX(140%)}
+.mod-visual{position:relative;height:188px;overflow:hidden;border:1px solid #b4ffd02e;border-radius:16px;background:radial-gradient(ellipse at 24% 20%,#b8ffb44d,transparent 35%),radial-gradient(ellipse at 80% 70%,#57d9ce44,transparent 42%),linear-gradient(140deg,#183d30,#102a2a 60%,#243d26);isolation:isolate}
+.mod-visual:before{content:"";position:absolute;inset:-25%;z-index:1;pointer-events:none;background:conic-gradient(from 25deg at 50% 50%,transparent,#baffc52c,transparent,#79dcd32a,transparent);filter:blur(14px);animation:meshRotate 16s linear infinite}
+.mod-visual:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#07170c00 35%,#07170c99 100%),linear-gradient(115deg,#ffffff0d,transparent 40%);box-shadow:inset 0 0 0 1px #ffffff08}
+.mod-visual img{position:relative;z-index:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;filter:saturate(1.1) contrast(1.04);transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .8s}
+.mod-card:hover .mod-visual img{transform:scale(1.1) rotate(-1deg);filter:saturate(1.35) contrast(1.08)}
+.mod-visual-fallback{display:grid;place-items:center;background:radial-gradient(ellipse at 30% 20%,#b7ffba55,transparent 45%),linear-gradient(145deg,#1d6048,#153d46)}
+.mod-visual-fallback span{font-size:58px;filter:drop-shadow(0 12px 16px #0008);animation:pickFloat 3s ease-in-out infinite}
+.mod-card h3{margin:17px 4px 8px;color:#edfff1;font-size:17px;line-height:1.4;letter-spacing:-.45px}
+.mod-card p{min-height:58px;margin:0 4px;color:#a7c3b4;font-size:11px;line-height:1.8}
+.mod-meta{margin:16px 3px 0;padding-top:14px;border-top:1px solid #b8f4d321}.price{color:#b8ffb6;font-size:17px}.version{color:#91afa0;font-size:9px}.seller{margin:10px 4px 0;color:#9be5c0;font-size:10px}
+.mod-actions{gap:9px;margin:14px 2px 3px;padding-top:12px}.mod-actions .btn{min-height:39px;border-radius:11px;font-size:10px}
+.btn{border-color:#b8f4d333;background:#b8f4d30c;color:#eaffef}.btn:hover{border-color:#9df4c5;background:#9df4c516;box-shadow:0 10px 24px #0004}.btn.primary{background:linear-gradient(110deg,#b8ffb7,#80e8d0);color:#103527;box-shadow:0 9px 24px #4bd99b20}.btn.danger{color:#ffb4a9}
+.panel,.editor,.viewer{border:1px solid #b8f4d329;border-radius:22px;background:linear-gradient(145deg,#122b21ed,#0c201ceF);box-shadow:0 18px 42px #0004,inset 0 1px #ffffff10}
+.admin-panel{margin-top:24px}.admin-panel summary{color:#baffc9}.field{border:1px solid #b8f4d333;border-radius:12px;background:#071711;color:#effff3}.field:focus{border-color:#9df4c5;box-shadow:0 0 0 3px #9df4c51c}.field::placeholder{color:#739184}
+.notice{border-color:#d5c0783a;background:#d5c0780c;color:#d7cba4}
+.studio{gap:20px}.editor,.viewer{padding:22px}.panel-title b{color:#eaffef}.tiny,.canvas-note{color:#9ab7a8}.mode-switch{border-color:#b8f4d329;background:#081a14}.mode-switch button{color:#9db6a6}.mode-switch button.active{background:#9df4c51c;color:#c9ffd5}
+.canvas-wrap,.viewer-stage{border:1px solid #b8f4d329;border-radius:15px;background:radial-gradient(ellipse at 50% 10%,#24523b,#0b1d18 65%);box-shadow:inset 0 1px #ffffff13,0 15px 32px #0004}
+.color-row,.tools,.download-row,.viewer-controls{gap:9px}.palette button{border:2px solid #ffffff1a}.palette button:hover{transform:translateY(-3px);border-color:#baffc5}
+.prompt-box,.trainer-panel,.trainer-source,.generator-grid,.trainer-panel{border-color:#b8f4d329;background:linear-gradient(145deg,#132c22,#0b1e19);border-radius:20px}
+.prompt-box label,.trainer-head h3{color:#eaffef}.prompt-box textarea{background:#071711;color:#effff3;border-color:#b8f4d333}
+.preset{border:1px solid #b8f4d329;border-radius:18px;background:linear-gradient(145deg,#17392a,#0d241e);color:#effff3;transition:transform .35s,border-color .35s,box-shadow .35s}.preset:hover{transform:translateY(-5px);border-color:#9df4c5;box-shadow:0 16px 35px #0005}
+#skinPrompt{border-radius:14px}.trainer-disclaimer{color:#8eaa9b}
+@keyframes worldMesh{to{transform:translate3d(3%,-2%,0) scale(1.06)}}@keyframes meshFlow{to{transform:translate3d(8%,-5%,0) rotate(9deg)}}@keyframes meshRotate{to{transform:rotate(360deg)}}@keyframes meshCardEnter{from{opacity:0;transform:translateY(25px) rotateX(4deg) scale(.97)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}@keyframes pickFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@media(max-width:900px){.mod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:38px 28px;min-height:255px}.studio{grid-template-columns:1fr}}
+@media(max-width:620px){.wrap{width:calc(100% - 24px)}.top{padding:13px 14px;margin-top:7px}.hero{grid-template-columns:1fr auto;gap:8px;min-height:0;padding:30px 19px;border-radius:21px}.hero h1{font-size:clamp(37px,10vw,52px);letter-spacing:-2.7px}.hero p{font-size:11px;line-height:1.8}.hero-pick{font-size:55px;align-self:start}.tabs{top:4px;padding:8px}.tab{padding:11px 12px;font-size:9px}.section{padding:28px 0 48px}.head{display:block}.sub{margin-top:12px}.mod-grid{grid-template-columns:1fr;gap:14px}.mod-card{padding:11px;border-radius:19px}.mod-visual{height:190px}.mod-card h3{font-size:16px}.mod-card p{min-height:0}.studio{grid-template-columns:minmax(0,1fr);gap:13px}.editor,.viewer{padding:14px}.form-grid{grid-template-columns:1fr}.form-grid textarea,.form-grid .full{grid-column:1}.tools{flex-wrap:wrap}.tools .btn{flex:1}.download-row{flex-wrap:wrap}.download-row .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
 <body><div class="sky-world" aria-hidden="true"><div class="sky-cloud cloud-one"></div><div class="sky-cloud cloud-two"></div><div class="sky-cloud cloud-three"></div><div class="sky-cloud cloud-four"></div></div><div class="overworld-mobs" aria-hidden="true"><img class="mob-creature sheep" src="assets/minecraft/sheep.svg" alt=""><img class="mob-creature pig" src="assets/minecraft/pig.svg" alt=""><img class="mob-creature cow" src="assets/minecraft/cow.svg" alt=""><img class="mob-creature chicken" src="assets/minecraft/chicken.svg" alt=""><img class="mob-creature fox" src="assets/minecraft/fox.svg" alt=""></div><div class="wrap">
 <header class="top"><a class="brand" href="index.html">N1kmeL's Hub</a><a class="back" href="index.html">← Вернуться в хаб</a></header>
 <section class="hero"><div><span class="tag">MINECRAFT CREATIVE LAB</span><h1>Minecraft <span>Zone</span></h1><p>Твоя мастерская Minecraft: изучай авторские моды, выбирай полезные инструменты и создавай уникальные скины. Всё нужное для творчества — в одном месте.</p></div><div class="hero-pick" aria-hidden="true">⛏️</div></section>
