@@ -1204,10 +1204,10 @@ const products=[
 ];
 let active=0,rotation=null;const byId=id=>document.getElementById(id);
 const paint=()=>{const p=products[active],counter=String(active+1).padStart(2,'0')+' / '+String(products.length).padStart(2,'0');byId('modAdCounter').textContent=counter;byId('modAdCategory').firstChild.textContent=p.category+' · ';byId('modAdName').textContent=p.name;byId('modAdMeta').textContent=p.meta;byId('modsSheetIcon').textContent=p.icon;byId('modsSheetName').textContent=p.name;byId('modsSheetDescription').textContent=p.desc;byId('modsSheetMeta').textContent=p.meta;byId('modsSheetBuy').href=p.buy;byId('modsSheetBuy').textContent=p.category.includes('ROBLOX')?'Связаться в Telegram ↗':'Написать владельцу ↗';byId('modsSheetCatalog').href=p.href;byId('modsSheetCatalog').textContent=p.cta+' ↗';document.querySelectorAll('#modAdDots i,#modsSheetPagination span').forEach((el,i)=>el.classList.toggle('active',i===active));byId('modsSheetProduct').classList.remove('swap');};
-const rotate=()=>{active=(active+1)%products.length;const card=byId('modsSheetProduct'),copy=document.querySelector('.mod-ad-copy');card.classList.add('swap');copy?.classList.add('mod-swap');setTimeout(()=>{paint();copy?.classList.remove('mod-swap')},160)};
+const rotate=()=>{active=(active+1)%products.length;const card=byId('modsSheetProduct'),copy=document.querySelector('.mod-ad-copy');card.classList.add('swap');copy?.classList.add('mod-swap');setTimeout(()=>{paint();copy?.classList.remove('mod-swap')},320)};
 const show=()=>{sheet.hidden=false;back.hidden=false;sheet.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';requestAnimationFrame(()=>back.classList.add('visible'))};
 const hide=()=>{sheet.setAttribute('aria-hidden','true');back.classList.remove('visible');document.body.style.overflow='';setTimeout(()=>{sheet.hidden=true;back.hidden=true},240)};
-paint();rotation=setInterval(rotate,5200);open.addEventListener('click',show);close.addEventListener('click',hide);back.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)hide()});
+paint();rotation=setInterval(rotate,6800);open.addEventListener('click',show);close.addEventListener('click',hide);back.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)hide()});
 })();
 </script>
 <style id="hub-drawer-refresh">
@@ -1279,5 +1279,32 @@ paint();rotation=setInterval(rotate,5200);open.addEventListener('click',show);cl
 }
 @media(prefers-reduced-motion:reduce){.mod-ad-copy,.mods-sheet-product,.mod-ad-open{transition:none!important;animation:none!important}}
 </style>
-</body></html>
+
+<style id="hub-ad-window-redesign">
+/* Market ad sheet: readable hierarchy, stable layout, gentle motion */
+.mods-sheet-backdrop{background:rgba(2,8,18,.78)!important;backdrop-filter:blur(10px)!important}
+.mods-sheet{width:min(620px,calc(100vw - 28px))!important;max-height:min(82vh,720px)!important;overflow:auto!important;padding:clamp(22px,4vw,34px)!important;border:1px solid #8edcff66!important;border-radius:28px!important;background:radial-gradient(ellipse at 88% 0,#2b8fd52b,transparent 42%),linear-gradient(155deg,#102d45 0%,#0b1b30 58%,#091626 100%)!important;box-shadow:0 34px 100px #000b,0 0 45px #36a8e522!important;color:#f1fbff!important}
+.mods-sheet:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(120deg,#ffffff0a,transparent 35%,#70d8ff08);z-index:0}
+.mods-sheet>*{position:relative;z-index:1}
+.mods-sheet-top{align-items:flex-start!important;gap:16px!important}
+.mods-sheet-kicker{color:#91dcff!important;font-size:9px!important;letter-spacing:2px!important;font-weight:900!important}
+.mods-sheet-top h2{margin:8px 0 0!important;color:#f3fbff!important;font-size:clamp(25px,5vw,34px)!important;line-height:1.12!important;letter-spacing:-1px!important}
+.mods-sheet-close{flex:0 0 42px!important;width:42px!important;height:42px!important;border:1px solid #b6eaff55!important;border-radius:14px!important;background:#a7e8ff12!important;color:#effaff!important;font-size:26px!important}
+.mods-sheet-product{display:grid!important;grid-template-columns:clamp(76px,16vw,112px) minmax(0,1fr)!important;align-items:center!important;gap:18px!important;margin:24px 0 18px!important;padding:clamp(17px,3vw,24px)!important;border:1px solid #8edcff35!important;border-radius:21px!important;background:linear-gradient(145deg,#173c57eF,#10263deF)!important;box-shadow:inset 0 1px #ffffff15,0 16px 38px #0004!important;transition:opacity .3s ease,transform .3s ease!important}
+.mods-sheet-product.swap{opacity:.35!important;transform:translateY(7px) scale(.99)!important}
+.mods-sheet-icon{display:grid!important;place-items:center!important;width:100%!important;aspect-ratio:1!important;border:1px solid #8edcff44!important;border-radius:20px!important;background:radial-gradient(circle at 35% 25%,#a7eaff35,transparent 60%),#081b2d!important;color:#d9f7ff!important;font-size:clamp(38px,8vw,58px)!important;box-shadow:0 0 30px #43bce522!important}
+.mods-sheet-product>div:last-child{min-width:0}
+.mods-sheet-product b{display:block!important;color:#f5fcff!important;font-size:clamp(17px,3.5vw,23px)!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+.mods-sheet-product p{margin:10px 0 12px!important;color:#d1e4ef!important;font-size:clamp(12px,2vw,14px)!important;line-height:1.75!important}
+.mods-sheet-product #modsSheetMeta{display:block!important;color:#9edcff!important;font-size:10px!important;line-height:1.6!important;font-weight:800!important;overflow-wrap:anywhere!important}
+.mods-sheet-pagination{display:flex!important;justify-content:center!important;gap:9px!important;margin:16px 0 22px!important}
+.mods-sheet-pagination span{width:8px!important;height:8px!important;border-radius:50%!important;background:#8bb7d355!important;transition:width .25s ease,background .25s ease!important}
+.mods-sheet-pagination span.active{width:25px!important;border-radius:99px!important;background:#83dcff!important;box-shadow:0 0 14px #66cfff88!important}
+.mods-sheet-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.mods-sheet-btn{min-height:48px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:12px 14px!important;border:1px solid #8edcff55!important;border-radius:14px!important;background:#9bdfff12!important;color:#eaf9ff!important;font-size:11px!important;font-weight:900!important;text-align:center!important;line-height:1.4!important;transition:transform .2s ease,background .2s ease,border-color .2s ease!important}
+.mods-sheet-btn:hover{transform:translateY(-2px)!important;background:#9bdfff20!important;border-color:#a9eaffaa!important}
+.mods-sheet-buy{border:0!important;background:linear-gradient(110deg,#a7eaff,#70c9ff)!important;color:#09243b!important;box-shadow:0 9px 24px #3daee533!important}
+@media(max-width:520px){.mods-sheet{padding:20px 16px!important;border-radius:23px!important}.mods-sheet-product{grid-template-columns:70px minmax(0,1fr)!important;gap:12px!important;padding:14px!important}.mods-sheet-actions{grid-template-columns:1fr!important}.mods-sheet-btn{min-height:46px!important}}
+@media(prefers-reduced-motion:reduce){.mods-sheet-product,.mods-sheet-pagination span,.mods-sheet-btn{transition:none!important}}
+</style></body></html>
 
