@@ -742,6 +742,26 @@ body{background:radial-gradient(ellipse at 12% 8%,#17436a55 0,transparent 34%),r
 @media(max-width:700px){.instruction-section{padding:54px 0 62px}.instruction-player{padding:9px;border-radius:19px}.instruction-screen{aspect-ratio:9/13;min-height:0;padding:5% 4%;display:flex;align-items:flex-start}.instruction-screen .demo-window{width:100%;margin-top:4%;border-radius:12px}.instruction-screen .demo-body{min-height:0}.instruction-caption{left:4%;right:4%;bottom:4%;padding:10px 11px}.instruction-caption b{font-size:9px}.instruction-controls{gap:6px;padding-top:11px}.instruction-controls button{width:34px;height:34px}.instruction-controls .instruction-play{min-width:0;padding:0 10px}.instruction-time{min-width:58px;font-size:7px}.instruction-progress{gap:3px}.instruction-progress span,.instruction-progress-fill{height:4px!important}}
 @media(max-width:420px){.instruction-screen{aspect-ratio:9/14}.instruction-controls .instruction-play{font-size:8px}.instruction-time{display:none}}
 @media(prefers-reduced-motion:reduce){.instruction-player.is-playing .demo-window,.instruction-player.is-playing .demo-cursor,.instruction-player .demo-welcome{animation:none!important}.instruction-player .demo-window:after{display:none}}
+</style><style id="hub-ad-banner-function-fix">
+/* Center the planet, its orbit and the N on one shared axis. */
+.mod-ad-visual{position:relative!important;display:block!important;justify-self:center!important;align-self:center!important;width:108px!important;height:108px!important;flex:none!important}
+.mod-ad-planet{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:74px!important;height:74px!important}
+.mod-ad-orbit{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%) rotate(-27deg)!important;transform-origin:center!important;width:106px!important;height:38px!important}
+@keyframes hubAdOrbit{from{transform:translate(-50%,-50%) rotate(-27deg)}to{transform:translate(-50%,-50%) rotate(333deg)}}
+.mod-ad-core{position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;z-index:3!important;margin:0!important;padding:0!important;width:100%!important;height:100%!important;text-align:center!important;line-height:1!important;font-size:38px!important;letter-spacing:-2px!important;transform:none!important}
+.mod-ad-spark-a{top:0!important;right:0!important}.mod-ad-spark-b{bottom:0!important;left:0!important}
+.mod-ad-eyebrow #modAdCategory{color:#a9eaff!important;font-style:normal!important}
+.mod-ad-dots{display:flex!important;align-items:center!important;gap:7px!important}
+.mod-ad-dots button{appearance:none!important;-webkit-appearance:none!important;display:block!important;width:8px!important;height:8px!important;min-width:8px!important;min-height:8px!important;padding:0!important;border:0!important;border-radius:20px!important;background:#a6d5e977!important;cursor:pointer!important;transition:width .25s ease,background .25s ease,box-shadow .25s ease!important}
+.mod-ad-dots button.active{width:25px!important;background:#8ce7ff!important;box-shadow:0 0 13px #55cfff99!important}
+.mod-ad-dots button:focus-visible{outline:2px solid #fff!important;outline-offset:4px!important}
+@media(max-width:700px){
+ .mod-ad-visual{width:70px!important;height:76px!important}
+ .mod-ad-planet{width:49px!important;height:49px!important}
+ .mod-ad-orbit{width:72px!important;height:27px!important}
+ .mod-ad-core{font-size:27px!important}
+ .mod-ad-spark-a{top:0!important;right:0!important}.mod-ad-spark-b{bottom:0!important;left:0!important}
+}
 </style></head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -752,7 +772,7 @@ body{background:radial-gradient(ellipse at 12% 8%,#17436a55 0,transparent 34%),r
 <a class="header-cta" href="#games">Выбрать игру <span>↗</span></a><button class="account-open" id="accountOpen" type="button"><span id="accountOpenLabel">Аккаунт</span></button><button class="mobile-menu" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="hubDrawer"><span></span><span></span></button>
 </header>
 
-<section class="mod-ad-strip" aria-label="Рекламный баннер N1kmeL Hub"><div class="mod-ad-visual" aria-hidden="true"><span class="mod-ad-planet"></span><span class="mod-ad-orbit"></span><span class="mod-ad-core">N</span><span class="mod-ad-spark mod-ad-spark-a">✦</span><span class="mod-ad-spark mod-ad-spark-b">✧</span></div><div class="mod-ad-copy"><span class="mod-ad-eyebrow"><i class="mod-ad-live"></i> N1KMEL HUB <em>·</em> MARKET <i id="modAdCounter">01 / 04</i></span><b id="modAdName">Анимированные Префиксы и Суффиксы</b><small id="modAdMeta">50 ⭐ · Fabric 1.21.11 · Только для Цезарей · @N1kmeL</small><div class="mod-ad-dots" id="modAdDots"><i class="active"></i><i></i><i></i><i></i></div></div><button class="mod-ad-open" id="openModsSheet" type="button"><span>Открыть предложение</span><i aria-hidden="true">↗</i></button></section>
+<section class="mod-ad-strip" aria-label="Рекламный баннер N1kmeL Hub"><div class="mod-ad-visual" aria-hidden="true"><span class="mod-ad-planet"></span><span class="mod-ad-orbit"></span><span class="mod-ad-core">N</span><span class="mod-ad-spark mod-ad-spark-a">✦</span><span class="mod-ad-spark mod-ad-spark-b">✧</span></div><div class="mod-ad-copy"><span class="mod-ad-eyebrow"><i class="mod-ad-live"></i> N1KMEL HUB <em>·</em> <span id="modAdCategory">MINECRAFT MARKET</span> <i id="modAdCounter">01 / 04</i></span><b id="modAdName">Анимированные Префиксы и Суффиксы</b><small id="modAdMeta">50 ⭐ · Fabric 1.21.11 · Только для Цезарей · @N1kmeL</small><div class="mod-ad-dots" id="modAdDots" aria-label="Выбрать рекламное предложение"><button type="button" class="active" data-ad-index="0" aria-label="Предложение 1" aria-current="true"></button><button type="button" data-ad-index="1" aria-label="Предложение 2"></button><button type="button" data-ad-index="2" aria-label="Предложение 3"></button><button type="button" data-ad-index="3" aria-label="Предложение 4"></button></div></div><button class="mod-ad-open" id="openModsSheet" type="button"><span>Перейти к предложению</span><i aria-hidden="true">↗</i></button></section>
 <main>
 <section class="hero page-wrap" id="home">
 <div class="hero-copy"><div class="eyebrow"><i></i> ТВОЯ ИГРОВАЯ ВСЕЛЕННАЯ</div><div class="winter-tag"><span>✦</span> ЗИМНИЙ ВЫПУСК <span>✦</span></div><h1>Больше игр.<br><span>Больше впечатлений.</span></h1>
@@ -1195,19 +1215,64 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.game-card,.next-game-card,.about-card{transition:none!important}}
 </style>
 <script id="hub-promo-carousel">
-(()=>{const open=document.getElementById('openModsSheet'),sheet=document.getElementById('modsSheet'),back=document.getElementById('modsSheetBackdrop'),close=document.getElementById('closeModsSheet');if(!open||!sheet||!back||!close)return;
-const products=[
-{category:'⛏ MINECRAFT MARKET',icon:'✨',name:'Анимированные Префиксы и Суффиксы',desc:'Анимированные суффиксы и префиксы для оформления профиля. Только для Цезарей.',meta:'50 ⭐ · Fabric 1.21.11 · Только для Цезарей · @N1kmeL',href:'minecraft.html#modataka',cta:'Открыть модатеку',catalog:'Написать в Telegram',buy:'https://t.me/N1kmeL',buyBlank:true},
-{category:'⛏ MINECRAFT MARKET',icon:'📝',name:'Словесный исправитель',desc:'Инструмент для исправления словесных ошибок и опечаток. Подходит всем игрокам.',meta:'150 ⭐ · Fabric 1.21.11 · Для всех · @N1kmeL',href:'minecraft.html#modataka',cta:'Открыть модатеку',catalog:'Написать в Telegram',buy:'https://t.me/N1kmeL',buyBlank:true},
-{category:'⛏ MINECRAFT MARKET',icon:'🛠️',name:'Кастом мод',desc:'Индивидуальный кастомный мод под твою идею. Обсуди детали и возможности заказа с владельцем.',meta:'300 ⭐ · Fabric 1.21.11 · Для всех · @N1kmeL',href:'minecraft.html#modataka',cta:'Открыть модатеку',catalog:'Написать в Telegram',buy:'https://t.me/N1kmeL',buyBlank:true},
-{category:'🎮 ROBLOX',icon:'🛡️',name:'Roblox Garant',desc:'Страница сервиса с отзывами и описанием порядка сопровождения обменов в Roblox.',meta:'ROBLOX · ОТЗЫВЫ · УСЛОВИЯ СДЕЛОК · N1KMEL',href:'roblox-garant.html',cta:'Открыть Roblox Garant',catalog:'Связаться в Telegram',buy:'https://t.me/N1kmeL',buyBlank:true}
-];
-let active=0,rotation=null;const byId=id=>document.getElementById(id);
-const paint=()=>{const p=products[active],counter=String(active+1).padStart(2,'0')+' / '+String(products.length).padStart(2,'0');byId('modAdCounter').textContent=counter;byId('modAdCategory').firstChild.textContent=p.category+' · ';byId('modAdName').textContent=p.name;byId('modAdMeta').textContent=p.meta;byId('modsSheetIcon').textContent=p.icon;byId('modsSheetName').textContent=p.name;byId('modsSheetDescription').textContent=p.desc;byId('modsSheetMeta').textContent=p.meta;byId('modsSheetBuy').href=p.buy;byId('modsSheetBuy').textContent=p.category.includes('ROBLOX')?'Связаться в Telegram ↗':'Написать владельцу ↗';byId('modsSheetCatalog').href=p.href;byId('modsSheetCatalog').textContent=p.cta+' ↗';document.querySelectorAll('#modAdDots i,#modsSheetPagination span').forEach((el,i)=>el.classList.toggle('active',i===active));byId('modsSheetProduct').classList.remove('swap');};
-const rotate=()=>{active=(active+1)%products.length;const card=byId('modsSheetProduct'),copy=document.querySelector('.mod-ad-copy');card.classList.add('swap');copy?.classList.add('mod-swap');setTimeout(()=>{paint();copy?.classList.remove('mod-swap')},320)};
-const show=()=>{sheet.hidden=false;back.hidden=false;sheet.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';requestAnimationFrame(()=>back.classList.add('visible'))};
-const hide=()=>{sheet.setAttribute('aria-hidden','true');back.classList.remove('visible');document.body.style.overflow='';setTimeout(()=>{sheet.hidden=true;back.hidden=true},240)};
-paint();rotation=setInterval(rotate,6800);open.addEventListener('click',show);close.addEventListener('click',hide);back.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)hide()});
+(()=> {
+ const open=document.getElementById('openModsSheet');
+ const sheet=document.getElementById('modsSheet');
+ const back=document.getElementById('modsSheetBackdrop');
+ const close=document.getElementById('closeModsSheet');
+ const byId=id=>document.getElementById(id);
+ if(!open) return;
+ const products=[
+  {category:'MINECRAFT MARKET',icon:'✨',name:'Анимированные Префиксы и Суффиксы',desc:'Анимированные суффиксы и префиксы для оформления профиля. Только для Цезарей.',meta:'50 ⭐ · Fabric 1.21.11 · Только для Цезарей · @N1kmeL',href:'minecraft.html#modataka',cta:'Открыть модатеку',buy:'https://t.me/N1kmeL'},
+  {category:'MINECRAFT MARKET',icon:'📝',name:'Словесный исправитель',desc:'Инструмент для исправления словесных ошибок и опечаток. Подходит всем игрокам.',meta:'150 ⭐ · Fabric 1.21.11 · Для всех · @N1kmeL',href:'minecraft.html#modataka',cta:'Открыть модатеку',buy:'https://t.me/N1kmeL'},
+  {category:'MINECRAFT MARKET',icon:'🛠️',name:'Кастом мод',desc:'Индивидуальный кастомный мод под твою идею. Обсуди детали и возможности заказа с владельцем.',meta:'300 ⭐ · Fabric 1.21.11 · Для всех · @N1kmeL',href:'minecraft.html#modataka',cta:'Открыть модатеку',buy:'https://t.me/N1kmeL'},
+  {category:'ROBLOX',icon:'🛡️',name:'Roblox Garant',desc:'Страница сервиса с отзывами и описанием порядка сопровождения обменов в Roblox.',meta:'ROBLOX · ОТЗЫВЫ · УСЛОВИЯ СДЕЛОК · N1KMEL',href:'roblox-garant.html',cta:'Открыть Roblox Garant',buy:'https://t.me/N1kmeL'}
+ ];
+ let active=0,timer=null;
+ const paint=()=>{
+  const p=products[active];
+  const set=(id,value)=>{const el=byId(id);if(el)el.textContent=value};
+  set('modAdCounter',String(active+1).padStart(2,'0')+' / '+String(products.length).padStart(2,'0'));
+  set('modAdCategory',p.category);set('modAdName',p.name);set('modAdMeta',p.meta);
+  set('modsSheetIcon',p.icon);set('modsSheetName',p.name);set('modsSheetDescription',p.desc);set('modsSheetMeta',p.meta);
+  const buy=byId('modsSheetBuy');if(buy){buy.href=p.buy;buy.textContent='Написать владельцу ↗'}
+  const catalog=byId('modsSheetCatalog');if(catalog){catalog.href=p.href;catalog.textContent=p.cta+' ↗'}
+  document.querySelectorAll('#modAdDots [data-ad-index],#modsSheetPagination span').forEach((el,i)=>{
+   const selected=i===active;el.classList.toggle('active',selected);
+   if(el.hasAttribute('data-ad-index')){if(selected)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')}
+  });
+  byId('modsSheetProduct')?.classList.remove('swap');
+ };
+ const select=(index)=>{
+  active=(index+products.length)%products.length;
+  const copy=document.querySelector('.mod-ad-copy');
+  copy?.classList.remove('mod-swap');void copy?.offsetWidth;copy?.classList.add('mod-swap');
+  paint();
+  window.clearInterval(timer);timer=window.setInterval(next,6500);
+ };
+ const next=()=>select(active+1);
+ const show=()=>{
+  if(!sheet||!back)return;
+  sheet.hidden=false;back.hidden=false;sheet.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';requestAnimationFrame(()=>back.classList.add('visible'));
+ };
+ const hide=()=>{
+  if(!sheet||!back)return;
+  sheet.setAttribute('aria-hidden','true');back.classList.remove('visible');
+  document.body.style.overflow='';window.setTimeout(()=>{sheet.hidden=true;back.hidden=true},240);
+ };
+ // Main CTA follows the destination of the currently displayed advertisement.
+ open.addEventListener('click',()=>{window.location.href=products[active].href});
+ // The four pagination controls select their matching offer immediately.
+ document.querySelectorAll('#modAdDots [data-ad-index]').forEach(dot=>{
+  dot.addEventListener('click',()=>select(Number(dot.dataset.adIndex)));
+ });
+ document.querySelectorAll('#modsSheetPagination span').forEach((dot,index)=>{
+  dot.style.cursor='pointer';dot.addEventListener('click',()=>select(index));
+ });
+ close?.addEventListener('click',hide);back?.addEventListener('click',hide);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&!sheet.hidden)hide()});
+ paint();timer=window.setInterval(next,6500);
 })();
 </script>
 <style id="hub-drawer-refresh">
