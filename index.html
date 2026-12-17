@@ -844,6 +844,10 @@ body{background:radial-gradient(ellipse at 12% 8%,#17436a55 0,transparent 34%),r
 .mod-ad-core[data-kind="minecraft"]:after{width:43px;height:43px;left:12px;top:12px;background:linear-gradient(135deg,#ffffffa0,transparent 48%);clip-path:polygon(0 25%,25% 0,100% 0,75% 25%,25% 25%,25% 100%,0 100%)}
 .mod-ad-core[data-kind="roblox"]:before{width:43px;height:43px;left:12px;top:12px;border:7px solid transparent;background:linear-gradient(145deg,#fff0b2,#ff9fce 45%,#9eeaff) border-box;clip-path:polygon(50% 0,92% 17%,85% 68%,50% 100%,15% 68%,8% 17%);filter:drop-shadow(0 7px 6px #092c4c88)}
 .mod-ad-core[data-kind="roblox"]:after{width:12px;height:12px;left:28px;top:28px;background:#fff;border-radius:3px;transform:rotate(45deg);box-shadow:0 0 12px #fff}
+</style><style id="mods-sheet-mesh-icon">
+#modsSheetIcon{font-size:0!important;position:relative;display:grid;place-items:center}
+#modsSheetIcon:before{content:"";display:block;width:35px;height:35px;background:linear-gradient(145deg,#caffad,#59c77a 48%,#956344);clip-path:polygon(25% 0,100% 0,100% 72%,75% 100%,0 100%,0 25%);filter:drop-shadow(0 4px 5px #001a)}
+#modsSheetIcon[data-kind="roblox"]:before{background:linear-gradient(145deg,#fff0a8,#ff9fce 50%,#94e9ff);clip-path:polygon(50% 0,92% 17%,85% 68%,50% 100%,15% 68%,8% 17%)}
 </style></head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -1322,7 +1326,7 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
   const set=(id,value)=>{const el=byId(id);if(el)el.textContent=value};
   set('modAdCounter',String(active+1).padStart(2,'0')+' / '+String(products.length).padStart(2,'0'));
   set('modAdCategory',p.category);set('modAdName',p.name);set('modAdMeta',p.meta);set('modAdCore','');const core=document.getElementById('modAdCore');if(core)core.dataset.kind=p.icon;
-  set('modsSheetIcon',p.icon);set('modsSheetName',p.name);set('modsSheetDescription',p.desc);set('modsSheetMeta',p.meta);
+  set('modsSheetIcon','');const sheetIcon=byId('modsSheetIcon');if(sheetIcon)sheetIcon.dataset.kind=p.icon;set('modsSheetName',p.name);set('modsSheetDescription',p.desc);set('modsSheetMeta',p.meta);
   const buy=byId('modsSheetBuy');if(buy){buy.href=p.buy;buy.textContent='Написать владельцу ↗'}
   const catalog=byId('modsSheetCatalog');if(catalog){catalog.href=p.href;catalog.textContent=p.cta+' ↗'}
   document.querySelectorAll('#modAdDots [data-ad-index],#modsSheetPagination span').forEach((el,i)=>{
