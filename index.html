@@ -837,7 +837,14 @@ body{background:radial-gradient(ellipse at 12% 8%,#17436a55 0,transparent 34%),r
 @media(max-width:700px){.mod-ad-strip{grid-template-columns:58px minmax(0,1fr)!important;gap:12px!important;min-height:0!important;padding:15px!important;border-radius:19px!important}.mod-ad-visual{width:55px;height:55px;border-radius:16px}.mod-ad-core{width:44px;height:44px;border-radius:13px;font-size:29px}.mod-ad-copy b{font-size:15px!important}.mod-ad-copy small{font-size:9px!important}.mod-ad-copy>span{font-size:7px!important;letter-spacing:1px!important}.mod-ad-open{grid-column:2;justify-self:start;min-height:38px;padding:9px 13px!important;font-size:9px!important}.mod-ad-dots{margin-top:2px}}
 @media(prefers-reduced-motion:reduce){.mod-ad-strip,.mod-ad-visual,.mod-ad-strip:after{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style id="mod-ad-mesh-icons">
+.mod-ad-core{position:relative;display:block!important;width:68px;height:68px;border-radius:18px;background:linear-gradient(145deg,#ffffff40,#ffffff08)!important;box-shadow:inset 0 1px #fff8!important;font-size:0!important;color:transparent!important;overflow:visible}
+.mod-ad-core:before,.mod-ad-core:after{content:"";position:absolute;display:block}
+.mod-ad-core[data-kind="minecraft"]:before{width:43px;height:43px;left:12px;top:12px;background:linear-gradient(145deg,#b8ff8b 0 28%,#56bd69 29% 55%,#9a6849 56% 100%);clip-path:polygon(25% 0,100% 0,100% 72%,75% 100%,0 100%,0 25%);filter:drop-shadow(0 7px 5px #092c4c88)}
+.mod-ad-core[data-kind="minecraft"]:after{width:43px;height:43px;left:12px;top:12px;background:linear-gradient(135deg,#ffffffa0,transparent 48%);clip-path:polygon(0 25%,25% 0,100% 0,75% 25%,25% 25%,25% 100%,0 100%)}
+.mod-ad-core[data-kind="roblox"]:before{width:43px;height:43px;left:12px;top:12px;border:7px solid transparent;background:linear-gradient(145deg,#fff0b2,#ff9fce 45%,#9eeaff) border-box;clip-path:polygon(50% 0,92% 17%,85% 68%,50% 100%,15% 68%,8% 17%);filter:drop-shadow(0 7px 6px #092c4c88)}
+.mod-ad-core[data-kind="roblox"]:after{width:12px;height:12px;left:28px;top:28px;background:#fff;border-radius:3px;transform:rotate(45deg);box-shadow:0 0 12px #fff}
+</style></head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
 <div class="winter-snow snow-a" aria-hidden="true"></div><div class="winter-snow snow-b" aria-hidden="true"></div><div class="winter-snow snow-c" aria-hidden="true"></div>
@@ -847,7 +854,7 @@ body{background:radial-gradient(ellipse at 12% 8%,#17436a55 0,transparent 34%),r
 <a class="header-cta" href="#games">Выбрать игру <span>↗</span></a><button class="account-open" id="accountOpen" type="button"><span id="accountOpenLabel">Аккаунт</span></button><button class="mobile-menu" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="hubDrawer"><span></span><span></span></button>
 </header>
 
-<section class="mod-ad-strip" aria-label="Рекламный баннер N1kmeL Hub"><div class="mod-ad-visual" aria-hidden="true"><span class="mod-ad-planet"></span><span class="mod-ad-orbit"></span><span class="mod-ad-core" id="modAdCore">⛏</span><span class="mod-ad-spark mod-ad-spark-a">✦</span><span class="mod-ad-spark mod-ad-spark-b">✧</span></div><div class="mod-ad-copy"><span class="mod-ad-eyebrow"><i class="mod-ad-live"></i> N1KMEL HUB <em>·</em> <span id="modAdCategory">MINECRAFT MARKET</span> <i id="modAdCounter">01 / 04</i></span><b id="modAdName">Анимированные Префиксы и Суффиксы</b><small id="modAdMeta">50 ⭐ · Fabric 1.21.11 · Только для Цезарей · @N1kmeL</small><div class="mod-ad-dots" id="modAdDots" aria-label="Выбрать рекламное предложение"><button type="button" class="active" data-ad-index="0" aria-label="Предложение 1" aria-current="true"></button><button type="button" data-ad-index="1" aria-label="Предложение 2"></button><button type="button" data-ad-index="2" aria-label="Предложение 3"></button><button type="button" data-ad-index="3" aria-label="Предложение 4"></button></div></div><button class="mod-ad-open" id="openModsSheet" type="button"><span>Перейти к предложению</span><i aria-hidden="true">↗</i></button></section>
+<section class="mod-ad-strip" aria-label="Рекламный баннер N1kmeL Hub"><div class="mod-ad-visual" aria-hidden="true"><span class="mod-ad-planet"></span><span class="mod-ad-orbit"></span><span class="mod-ad-core" id="modAdCore" data-kind="minecraft"></span><span class="mod-ad-spark mod-ad-spark-a">✦</span><span class="mod-ad-spark mod-ad-spark-b">✧</span></div><div class="mod-ad-copy"><span class="mod-ad-eyebrow"><i class="mod-ad-live"></i> N1KMEL HUB <em>·</em> <span id="modAdCategory">MINECRAFT MARKET</span> <i id="modAdCounter">01 / 04</i></span><b id="modAdName">Анимированные Префиксы и Суффиксы</b><small id="modAdMeta">50 ⭐ · Fabric 1.21.11 · Только для Цезарей · @N1kmeL</small><div class="mod-ad-dots" id="modAdDots" aria-label="Выбрать рекламное предложение"><button type="button" class="active" data-ad-index="0" aria-label="Предложение 1" aria-current="true"></button><button type="button" data-ad-index="1" aria-label="Предложение 2"></button><button type="button" data-ad-index="2" aria-label="Предложение 3"></button><button type="button" data-ad-index="3" aria-label="Предложение 4"></button></div></div><button class="mod-ad-open" id="openModsSheet" type="button"><span>Перейти к предложению</span><i aria-hidden="true">↗</i></button></section>
 <main>
 <section class="hero page-wrap" id="home">
 <div class="hero-copy"><div class="eyebrow"><i></i> ТВОЯ ИГРОВАЯ ВСЕЛЕННАЯ</div><div class="winter-tag"><span>✦</span> ЗИМНИЙ ВЫПУСК <span>✦</span></div><h1>Больше игр.<br><span>Больше впечатлений.</span></h1>
@@ -1304,17 +1311,17 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
  const byId=id=>document.getElementById(id);
  if(!open) return;
  const products=[
-  {category:'MINECRAFT ZONE',icon:'⛏️',name:'Minecraft Zone — создай свой мир',desc:'Модатека, инструменты, дополнения и идеи для Minecraft. Загляни в специальную игровую зону N1kmeL Hub.',meta:'MINECRAFT · МОДЫ · ИНСТРУМЕНТЫ · SKIN STUDIO',href:'minecraft.html',cta:'Открыть Minecraft Zone',buy:'https://t.me/N1kmeL'},
-  {category:'ROBLOX GARANT',icon:'🛡️',name:'Roblox Garant — сделки с сопровождением',desc:'Страница сервиса: условия, порядок сопровождения обменов и отзывы. Перед сделкой внимательно ознакомься с правилами.',meta:'ROBLOX · УСЛОВИЯ · ОТЗЫВЫ · N1KMEL',href:'roblox-garant.html',cta:'Открыть Roblox Garant',buy:'https://t.me/N1kmeL'},
-  {category:'MINECRAFT MARKET',icon:'✨',name:'Анимированные Префиксы и Суффиксы',desc:'Анимированные суффиксы и префиксы для оформления профиля. Только для Цезарей.',meta:'50 ⭐ · FABRIC 1.21.11 · ТОЛЬКО ДЛЯ ЦЕЗАРЕЙ',href:'minecraft.html#modataka',cta:'Открыть модатеку',buy:'https://t.me/N1kmeL'},
-  {category:'MINECRAFT MARKET',icon:'🛠️',name:'Кастом мод под твою идею',desc:'Индивидуальный кастомный мод. Обсуди идею, возможности и условия заказа с владельцем.',meta:'300 ⭐ · FABRIC 1.21.11 · ДЛЯ ВСЕХ',href:'minecraft.html#modataka',cta:'Открыть модатеку',buy:'https://t.me/N1kmeL'}
+  {category:'MINECRAFT ZONE',icon:'minecraft',name:'Minecraft Zone — создай свой мир',desc:'Модатека, инструменты, дополнения и идеи для Minecraft. Загляни в специальную игровую зону N1kmeL Hub.',meta:'MINECRAFT · МОДЫ · ИНСТРУМЕНТЫ · SKIN STUDIO',href:'minecraft.html',cta:'Открыть Minecraft Zone',buy:'https://t.me/N1kmeL'},
+  {category:'ROBLOX GARANT',icon:'roblox',name:'Roblox Garant — сделки с сопровождением',desc:'Страница сервиса: условия, порядок сопровождения обменов и отзывы. Перед сделкой внимательно ознакомься с правилами.',meta:'ROBLOX · УСЛОВИЯ · ОТЗЫВЫ · N1KMEL',href:'roblox-garant.html',cta:'Открыть Roblox Garant',buy:'https://t.me/N1kmeL'},
+  {category:'MINECRAFT MARKET',icon:'minecraft',name:'Анимированные Префиксы и Суффиксы',desc:'Анимированные суффиксы и префиксы для оформления профиля. Только для Цезарей.',meta:'50 ⭐ · FABRIC 1.21.11 · ТОЛЬКО ДЛЯ ЦЕЗАРЕЙ',href:'minecraft.html#modataka',cta:'Открыть модатеку',buy:'https://t.me/N1kmeL'},
+  {category:'MINECRAFT MARKET',icon:'minecraft',name:'Кастом мод под твою идею',desc:'Индивидуальный кастомный мод. Обсуди идею, возможности и условия заказа с владельцем.',meta:'300 ⭐ · FABRIC 1.21.11 · ДЛЯ ВСЕХ',href:'minecraft.html#modataka',cta:'Открыть модатеку',buy:'https://t.me/N1kmeL'}
  ];
  let active=0,timer=null;
  const paint=()=>{
   const p=products[active];
   const set=(id,value)=>{const el=byId(id);if(el)el.textContent=value};
   set('modAdCounter',String(active+1).padStart(2,'0')+' / '+String(products.length).padStart(2,'0'));
-  set('modAdCategory',p.category);set('modAdName',p.name);set('modAdMeta',p.meta);set('modAdCore',p.icon);
+  set('modAdCategory',p.category);set('modAdName',p.name);set('modAdMeta',p.meta);set('modAdCore','');const core=document.getElementById('modAdCore');if(core)core.dataset.kind=p.icon;
   set('modsSheetIcon',p.icon);set('modsSheetName',p.name);set('modsSheetDescription',p.desc);set('modsSheetMeta',p.meta);
   const buy=byId('modsSheetBuy');if(buy){buy.href=p.buy;buy.textContent='Написать владельцу ↗'}
   const catalog=byId('modsSheetCatalog');if(catalog){catalog.href=p.href;catalog.textContent=p.cta+' ↗'}
